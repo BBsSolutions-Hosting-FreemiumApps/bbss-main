@@ -18,10 +18,10 @@ collections:
           - { label: "Bedrijfsnaam (logo)", name: "siteName", widget: "string" }
           - { label: "Kicker (boven hoofdtitel)", name: "kicker", widget: "string" }
           - { label: "Hoofdtitel", name: "heroTitle", widget: "text" }
-          - { label: "Introductietekst (One-liner)", name: "oneLiner", widget: "text" }
+          - { label: "Introductietekst (One-liner)", name: "oneLiner", widget: "markdown" }
           - { label: "Knoptekst (Plan werksessie)", name: "cta", widget: "string" }
           - { label: "Boekingslink (URL, leeg = #plan)", name: "bookingUrl", widget: "string", required: false }
-          - { label: "Doelgroep (Voor wie)", name: "audience", widget: "text" }
+          - { label: "Doelgroep (Voor wie)", name: "audience", widget: "markdown" }
           - { label: "Btw / KOR melding", name: "kor", widget: "string" }
 
           - label: "Stappen (Zo werkt het)"
@@ -37,24 +37,24 @@ collections:
               - { label: "Prijs", name: "price", widget: "string" }
               - { label: "Eenheid (bijv. eenmalig / per maand)", name: "unit", widget: "string" }
               - { label: "Uitgelicht kader", name: "featured", widget: "boolean", default: false }
-              - { label: "Beschrijving", name: "text", widget: "text" }
+              - { label: "Beschrijving", name: "text", widget: "markdown" }
               - { label: "FAQ-nummer voor 'Korte uitleg' (0-based, optioneel)", name: "info", widget: "number", required: false }
 
-          - { label: "Plan sectie tekst", name: "planLead", widget: "text" }
+          - { label: "Plan sectie tekst", name: "planLead", widget: "markdown" }
 
           - label: "Veelgestelde vragen (FAQ)"
             name: "faq"
             widget: "list"
             fields:
               - { label: "Vraag", name: "q", widget: "string" }
-              - { label: "Volledig antwoord", name: "a", widget: "text" }
+              - { label: "Volledig antwoord", name: "a", widget: "markdown" }
               - { label: "Korte uitleg (pop-up bij prijs)", name: "popup", widget: "text" }
 
           - label: "Ook mogelijk (Extras)"
             name: "extras"
             widget: "list"
-            field: { label: "Extra regel", name: "extra", widget: "text" }
+            field: { label: "Extra regel", name: "extra", widget: "markdown" }
 
-          - { label: "Disclaimer", name: "disclaimer", widget: "text" }
-          - { label: "Privacyverklaring", name: "privacy", widget: "text" }
+          - { label: "Disclaimer", name: "disclaimer", widget: "markdown" }
+          - { label: "Privacyverklaring", name: "privacy", widget: "markdown" }
           - { label: "Footer tekst", name: "footer", widget: "string" }
