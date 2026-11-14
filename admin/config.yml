@@ -15,7 +15,39 @@ collections:
         label: "Startpagina"
         file: "admin/data/home.json"
         fields:
-          - { label: "Titel", name: "titel", widget: "string" }
+          - { label: "Hoofdtitel", name: "titel", widget: "string" }
           - { label: "Subtitel", name: "subtitel", widget: "text" }
-          - { label: "Knoptekst", name: "knop_tekst", widget: "string" }
-          - { label: "Afbeelding", name: "afbeelding", widget: "image", required: false }
+          - { label: "Hoofdknop tekst", name: "knop_tekst", widget: "string" }
+          - { label: "Hero afbeelding", name: "afbeelding", widget: "image", required: false }
+
+          - { label: "Sectie: Doelgroep titel", name: "doelgroep_titel", widget: "string" }
+          - { label: "Sectie: Doelgroep tekst", name: "audience", widget: "text" }
+
+          - { label: "Sectie: Werkwijze titel", name: "werkwijze_titel", widget: "string" }
+          - label: "Stappen (Zo werkt het)"
+            name: "steps"
+            widget: "list"
+            fields:
+              - { label: "Stap titel", name: "titel", widget: "string" }
+              - { label: "Beschrijving", name: "beschrijving", widget: "text" }
+
+          - { label: "Sectie: Diensten titel", name: "diensten_titel", widget: "string" }
+          - label: "Diensten"
+            name: "services"
+            widget: "list"
+            fields:
+              - { label: "Dienst naam", name: "titel", widget: "string" }
+              - { label: "Beschrijving", name: "beschrijving", widget: "text" }
+
+          - { label: "Sectie: Plan / CTA titel", name: "plan_titel", widget: "string" }
+          - { label: "Sectie: Plan / CTA tekst", name: "planLead", widget: "text" }
+          - { label: "Plan knoptekst", name: "cta", widget: "string" }
+          - { label: "Plan knoplink", name: "cta_link", widget: "string" }
+
+          - { label: "Sectie: FAQ titel", name: "faq_titel", widget: "string" }
+          - label: "Veelgestelde vragen"
+            name: "faqs"
+            widget: "list"
+            fields:
+              - { label: "Vraag", name: "vraag", widget: "string" }
+              - { label: "Antwoord", name: "antwoord", widget: "text" }
