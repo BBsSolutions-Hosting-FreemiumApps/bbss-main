@@ -297,6 +297,76 @@
     .one-liner { max-width: 42rem; margin-bottom: 1.25rem; }
     .lede { max-width: 42rem; margin-bottom: 1.25rem; }
 
+    /* Afbeeldingsuitlijning en groottes */
+    .img-center { display: block; margin-left: auto; margin-right: auto; }
+    .img-left { display: block; margin-right: auto; margin-left: 0; }
+    .img-right { display: block; margin-left: auto; margin-right: 0; }
+    .img-full { display: block; width: 100%; margin-left: 0; margin-right: 0; }
+    .img-small { max-width: 30%; min-width: 180px; }
+    .img-normal { max-width: 50%; min-width: 240px; }
+    .img-large { max-width: 70%; min-width: 300px; }
+    .img-size-small { max-width: 200px; }
+    .img-size-normal { max-width: 400px; }
+    .img-size-large { max-width: 600px; }
+    .caption { 
+      font-size: 0.88rem; 
+      color: var(--staal); 
+      text-align: center; 
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+    
+    /* Flexibele secties / blokken */
+    .section-block {
+      background: var(--kaart);
+      border: 1px solid var(--lijn);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .section-block img {
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+    
+    /* Afbeelding naast tekst */
+    .img-with-text {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: flex-start;
+      margin: 1rem 0;
+    }
+    .img-with-text img {
+      flex: 0 0 auto;
+      border-radius: 8px;
+    }
+    .img-with-text .text-content {
+      flex: 1 1 200px;
+      min-width: 200px;
+    }
+    .img-with-text.left img { order: -1; }
+    .img-with-text.right img { order: 1; }
+    
+    /* Responsive aanpassingen voor afbeeldingen naast tekst */
+    @media (max-width: 699px) {
+      .img-with-text {
+        flex-direction: column;
+      }
+      .img-with-text img {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .img-with-text.left img,
+      .img-with-text.right img {
+        order: 0;
+      }
+      .img-with-text .text-content {
+        flex: 1 1 auto;
+        min-width: auto;
+      }
+    }
+
     @media (min-width: 700px) {
       nav.primary { display: flex; }
       .hero { padding-top: 3.2rem; }
@@ -375,6 +445,8 @@
       </div>
     </section>
 
+    <div id="custom-sections"></div>
+
     <section class="block" id="faq" aria-labelledby="faq-titel">
       <div class="wrap">
         <h2 id="faq-titel">Veelgestelde vragen</h2>
@@ -440,14 +512,56 @@
       steps: [],
       extras: [],
       disclaimer: "Er gaat niets weg zonder jouw akkoord. We beloven geen vaste tijd- of omzetwinst; resultaten verschillen per bedrijf. Je AI-abonnement sluit je zelf af en betaal je zelf.",
-      faq: []
+      faq: [],
+      customSections: []
     };
 
     const $ = (sel, root = document) => root.querySelector(sel);
 
     function parseMd(value) {
       if (!value) return "";
-      return typeof marked !== "undefined" ? marked.parse(value) : value;
+      if (typeof marked === "undefined") return value;
+      
+      // Verwerk afbeeldingen met uitlijnings- en groottehints
+      // Ondersteunt: ![alt](url "align size") of ![alt](url "align")
+      // align: center, left, right, full
+      // size: small, normal, large
+      const imageRegex = /!\[([^\]]*)\]\(([^\)\s]+)\s*"?([^")]*)"?\)/g;
+      
+      let processed = value.replace(imageRegex, (match, alt, url, hints) => {
+        const parts = hints.split(' ').filter(p => p.trim());
+        let align = '';
+        let size = '';
+        let caption = '';
+        
+        for (const part of parts) {
+          if (['center', 'left', 'right', 'full'].includes(part)) {
+            align = part;
+          } else if (['small', 'normal', 'large'].includes(part)) {
+            size = part;
+          } else if (part.startsWith('caption:')) {
+            caption = part.substring(8);
+          }
+        }
+        
+        const imgTag = `<img src="${url}" alt="${alt}"${align ? ` class="img-${align} ${size ? 'img-size-' + size : ''}"` : ''}>`;
+        if (caption) {
+          return `${imgTag}<p class="caption">${caption}</p>`;
+        }
+        return imgTag;
+      });
+      
+      // Voor afbeeldingen zonder hints: standaard gecentreerd
+      processed = processed.replace(/!\[([^\]]*)\]\(([^\)\s]+)\)/g, '<img src="$2" alt="$1" class="img-center">');
+      
+      return marked.parse(processed);
+    }
+
+    function createImageWithText(htmlContent, alignment = 'left') {
+      const container = document.createElement('div');
+      container.className = `img-with-text ${alignment}`;
+      container.innerHTML = htmlContent;
+      return container;
     }
 
     function setText(sel, value) {
@@ -552,6 +666,146 @@
         btn.addEventListener("click", () => openDialog(item.q, item.a));
         faqList.append(btn);
       });
+
+      // Render custom sections (WordPress-achtige blokken)
+      const customSectionsContainer = $("#custom-sections");
+      if (customSectionsContainer) {
+        customSectionsContainer.replaceChildren();
+        (DATA.customSections || []).forEach((section) => {
+          const sectionEl = document.createElement("section");
+          sectionEl.className = "block";
+          if (section.id) sectionEl.id = section.id;
+          if (section.sectionId) sectionEl.id = section.sectionId;
+          
+          const wrap = document.createElement("div");
+          wrap.className = "wrap";
+          
+          // Section title
+          if (section.title) {
+            const titleEl = document.createElement("h2");
+            titleEl.textContent = section.title;
+            if (section.titleId) titleEl.id = section.titleId;
+            wrap.append(titleEl);
+          }
+          
+          // Section content based on type
+          if (section.type === 'text' || !section.type) {
+            const contentEl = document.createElement("div");
+            contentEl.className = "section-block md-content";
+            contentEl.innerHTML = parseMd(section.content || '');
+            wrap.append(contentEl);
+          } else if (section.type === 'image_text') {
+            const container = document.createElement('div');
+            container.className = `img-with-text ${section.imageAlign || 'left'}`;
+            
+            // Add image
+            if (section.image) {
+              const img = document.createElement('img');
+              img.src = section.image;
+              img.alt = section.imageAlt || '';
+              if (section.imageSize) {
+                img.classList.add(`img-size-${section.imageSize}`);
+              }
+              if (section.imageAlign) {
+                img.classList.add(`img-${section.imageAlign}`);
+              } else {
+                img.classList.add('img-center');
+              }
+              container.append(img);
+            }
+            
+            // Add text content
+            const textContent = document.createElement('div');
+            textContent.className = 'text-content md-content';
+            textContent.innerHTML = parseMd(section.text || '');
+            container.append(textContent);
+            
+            wrap.append(container);
+          } else if (section.type === 'hero') {
+            const heroCard = document.createElement('div');
+            heroCard.className = 'hero-card';
+            
+            if (section.kicker) {
+              const kicker = document.createElement('p');
+              kicker.className = 'kicker';
+              kicker.textContent = section.kicker;
+              heroCard.append(kicker);
+            }
+            
+            if (section.title) {
+              const title = document.createElement('h2');
+              title.textContent = section.title;
+              heroCard.append(title);
+            }
+            
+            if (section.content) {
+              const content = document.createElement('div');
+              content.className = 'lede md-content';
+              content.innerHTML = parseMd(section.content);
+              heroCard.append(content);
+            }
+            
+            if (section.image) {
+              const img = document.createElement('img');
+              img.src = section.image;
+              img.alt = section.imageAlt || '';
+              img.classList.add('img-center');
+              if (section.imageSize) {
+                img.classList.add(`img-size-${section.imageSize}`);
+              }
+              heroCard.append(img);
+            }
+            
+            wrap.append(heroCard);
+          } else if (section.type === 'cards') {
+            const cardsContainer = document.createElement('div');
+            cardsContainer.className = 'cards';
+            
+            (section.cards || []).forEach((card) => {
+              const cardEl = document.createElement('article');
+              cardEl.className = 'card' + (card.featured ? ' featured' : '');
+              
+              if (card.title) {
+                const title = document.createElement('h3');
+                title.textContent = card.title;
+                cardEl.append(title);
+              }
+              
+              if (card.price) {
+                const price = document.createElement('p');
+                price.className = 'price';
+                price.innerHTML = card.price + ' <span>' + (card.unit || '') + '</span>';
+                cardEl.append(price);
+              }
+              
+              if (card.text) {
+                const text = document.createElement('div');
+                text.className = 'md-content';
+                text.innerHTML = parseMd(card.text);
+                cardEl.append(text);
+              }
+              
+              if (card.image) {
+                const img = document.createElement('img');
+                img.src = card.image;
+                img.alt = card.imageAlt || '';
+                img.classList.add('img-center');
+                if (card.imageSize) {
+                  img.classList.add(`img-size-${card.imageSize}`);
+                }
+                cardEl.append(img);
+              }
+              
+              cardsContainer.append(cardEl);
+            });
+            
+            wrap.append(cardsContainer);
+          }
+          
+          sectionEl.append(wrap);
+          customSectionsContainer.append(sectionEl);
+        });
+      }
     }
 
     const dialog = $("#faq-dialog");

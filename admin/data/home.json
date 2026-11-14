@@ -2,10 +2,10 @@
   "siteName": "BBsS · BenBuilds Solutions",
   "kicker": "Slim werken met Ai's",
   "heroTitle": "Wij richten AIi's EY voor je in op je eigen mail of formulier, en houden het elke maand bij.",
-  "oneLiner": "Van binnenkomende offerteaanvraag naar een gecontroleerd conceptantwoord. Wij richten één werkwijze in op je eigen mail of formulier, met je eigen sjablonen. Jij controle![](/bbss-main/assets/images/6032783056663418314_121.jpg)ert en verstuurt. Wij houden het daarna bij, en je kunt maandelijks opzeggen.",
+  "oneLiner": "Van binnenkomende offerteaanvraag naar een gecontroleerd conceptantwoord. Wij richten één werkwijze in op je eigen mail of formulier, met je eigen sjablonen. Jij controleert en verstuurt. Wij houden het daarna bij, en je kunt maandelijks opzeggen.",
   "cta": "Plan een werksessie",
   "bookingUrl": "",
-  "audience": "Voor zzp’ers en kleine bedrijven (tot ongeveer 10 mensen) in Nederland en Vlaanderen. Extra aandacht voor bouw, installatie en hoveniers.",
+  "audience": "Voor zzp'ers en kleine bedrijven (tot ongeveer 10 mensen) in Nederland en Vlaanderen. Extra aandacht voor bouw, installatie en hoveniers.",
   "kor": "Geen btw (kleineondernemersregeling).",
   "steps": [
     "Een offerteaanvraag komt binnen op je mail of formulier.en",
@@ -74,9 +74,9 @@
       "popup": "Dat abonnement sluit je zelf af en betaal je zelf. De kosten hangen af van de tool die je kiest en zitten niet in onze prijs."
     },
     {
-      "q": "Wat valt onder “1 kleine aanpassing”?",
+      "q": "Wat valt onder 1 kleine aanpassing?",
       "a": "Bij Bijhouden (€79 per maand) zit één kleine aanpassing per maand, tot 30 minuten. Dat kan een zin in je sjabloon zijn, of het bijwerken als een tool verandert. Wat langer duurt, is meerwerk; daarvoor krijg je eerst een prijsopgave. Bij Plus is die ruimte 60 minuten per maand. Een extra hulpje is een nieuwe inrichting, geen maandtaak.",
-      "popup": "Eén aanpassing per maand, tot 30 minuten (bij Plus 60), bijvoorbeeld een zin in je sjabloon of het bijwerken als een tool verandert. Wat langer duurt, of een extra hulpje, valt daar niet onder."
+      "popup": "Één aanpassing per maand, tot 30 minuten (bij Plus 60), bijvoorbeeld een zin in je sjabloon of het bijwerken als een tool verandert. Wat langer duurt, of een extra hulpje, valt daar niet onder."
     },
     {
       "q": "Privacy en AVG",
@@ -94,5 +94,6 @@
   ],
   "disclaimer": "Er gaat niets weg zonder jouw akkoord. We beloven geen vaste tijd- of omzetwinst; resultaten verschillen per bedrijf. Je AI-abonnement sluit je zelf af en betaal je zelf.",
   "privacy": "Wij gebruiken alleen de gegevens die nodig zijn om de werkwijze in te richten en bij te houden. Jij blijft verantwoordelijk voor de klantdata in je eigen mail of formulier. Er gaat niets weg zonder jouw akkoord.",
-  "footer": "© 2026 BBsS · BenBuilds Solutions"
+  "footer": "© 2026 BBsS · BenBuilds Solutions",
+  "customSections": []
 }
