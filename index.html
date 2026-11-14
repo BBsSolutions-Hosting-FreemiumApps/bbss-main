@@ -414,7 +414,9 @@
         <div class="hero-card">
           <p class="kicker" data-bind="kicker"></p>
           <h1 data-bind="heroTitle"></h1>
+          <div id="hero-image-container"></div>
           <div class="one-liner md-content" data-bind="oneLiner"></div>
+          <div id="one-liner-image-container"></div>
           <div class="hero-actions">
             <a class="btn js-booking" href="#plan" data-bind="cta"></a>
             <a class="btn btn-ghost" href="#diensten">Bekijk de prijzen</a>
@@ -426,7 +428,8 @@
     <section class="block" id="voor-wie" aria-labelledby="voor-wie-titel">
       <div class="wrap">
         <div class="audience">
-          <h2 id="voor-wie-titel">Voor wie</h2>
+          <h2 id="voor-wie-titel" data-bind="audienceTitle"></h2>
+          <div id="audience-image-container"></div>
           <div class="md-content" data-bind="audience"></div>
         </div>
       </div>
@@ -451,6 +454,7 @@
       <div class="wrap">
         <div class="hero-card">
           <h2 id="plan-titel" data-bind="cta"></h2>
+          <div id="plan-lead-image-container"></div>
           <div class="lede md-content" data-bind="planLead"></div>
           <a class="btn js-booking" href="#plan" data-bind="cta"></a>
         </div>
@@ -475,6 +479,7 @@
 
     <section class="block" id="disclaimer">
       <div class="wrap">
+        <div id="disclaimer-image-container"></div>
         <div class="disclaimer md-content" data-bind="disclaimer"></div>
       </div>
     </section>
@@ -483,6 +488,7 @@
       <div class="wrap">
         <div class="privacy">
           <h2 id="privacy-titel">Privacyverklaring</h2>
+          <div id="privacy-image-container"></div>
           <div class="md-content" data-bind="privacy"></div>
         </div>
       </div>
@@ -508,25 +514,58 @@
   </noscript>
 
   <script>
-    let DATA = {
-      siteName: "BBsS · BenBuilds Solutions",
+        let DATA = {
+      name: "home",
+      pageTitle: "Slim werken met AI | BBsS \u00b7 BenBuilds Solutions",
+      siteName: "BBsS \u00b7 BenBuilds Solutions",
       kicker: "Slim werken met AI",
       cta: "Plan een werksessie",
       bookingUrl: "",
       kor: "Geen btw (kleineondernemersregeling).",
-      footer: "© 2026 BBsS · BenBuilds Solutions",
+      footer: "\u00a9 2026 BBsS \u00b7 BenBuilds Solutions",
       heroTitle: "Wij richten AI voor je in op je eigen mail of formulier, en houden het elke maand bij.",
-      oneLiner: "Van binnenkomende offerteaanvraag naar een gecontroleerd conceptantwoord. Wij richten één werkwijze in op je eigen mail of formulier, met je eigen sjablonen. Jij controleert en verstuurt. Wij houden het daarna bij, en je kunt maandelijks opzeggen.",
-      audience: "Voor zzp’ers en kleine bedrijven (tot ongeveer 10 mensen) in Nederland en Vlaanderen. Extra aandacht voor bouw, installatie en hoveniers.",
+      heroImage: null,
+      heroImageAlt: "",
+      heroImageAlign: "center",
+      heroImageSize: "normal",
+      heroImageCaption: "",
+      oneLiner: "Van binnenkomende offerteaanvraag naar een gecontroleerd conceptantwoord. Wij richten een werkwijze in op je eigen mail of formulier, met je eigen sjablonen. Jij controleert en verstuurt. Wij houden het daarna bij, en je kunt maandelijks opzeggen.",
+      oneLinerImage: null,
+      oneLinerImageAlt: "",
+      oneLinerImageAlign: "center",
+      oneLinerImageSize: "normal",
+      oneLinerImageCaption: "",
+      audience: "Voor zzp'ers en kleine bedrijven (tot ongeveer 10 mensen) in Nederland en Vlaanderen. Extra aandacht voor bouw, installatie en hoveniers.",
+      audienceTitle: "Voor wie",
+      audienceImage: null,
+      audienceImageAlt: "",
+      audienceImageAlign: "center",
+      audienceImageSize: "normal",
+      audienceImageCaption: "",
       planLead: "Werk 2 uur online, 1-op-1, aan je eigen offertes. Je ziet hoe het offertehulpje werkt en of het bij je past. Neem je daarna het pakket, dan gaat de €149 van de inrichting af (binnen 30 dagen).",
+      planLeadImage: null,
+      planLeadImageAlt: "",
+      planLeadImageAlign: "center",
+      planLeadImageSize: "normal",
+      planLeadImageCaption: "",
       privacy: "Wij gebruiken alleen de gegevens die nodig zijn om de werkwijze in te richten en bij te houden. Jij blijft verantwoordelijk voor de klantdata in je eigen mail of formulier. Er gaat niets weg zonder jouw akkoord.",
+      privacyImage: null,
+      privacyImageAlt: "",
+      privacyImageAlign: "center",
+      privacyImageSize: "normal",
+      privacyImageCaption: "",
+      disclaimer: "Er gaat niets weg zonder jouw akkoord. We beloven geen vaste tijd- of omzetwinst; resultaten verschillen per bedrijf. Je AI-abonnement sluit je zelf af en betaal je zelf.",
+      disclaimerImage: null,
+      disclaimerImageAlt: "",
+      disclaimerImageAlign: "center",
+      disclaimerImageSize: "normal",
+      disclaimerImageCaption: "",
       services: [],
       steps: [],
       extras: [],
-      disclaimer: "Er gaat niets weg zonder jouw akkoord. We beloven geen vaste tijd- of omzetwinst; resultaten verschillen per bedrijf. Je AI-abonnement sluit je zelf af en betaal je zelf.",
       faq: [],
       customSections: []
-    };
+    };;
 
     const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -610,6 +649,44 @@
       setMarkdown('[data-bind="planLead"]', DATA.planLead);
       setMarkdown('[data-bind="disclaimer"]', DATA.disclaimer);
       setMarkdown('[data-bind="privacy"]', DATA.privacy);
+      setText('[data-bind="audienceTitle"]', DATA.audienceTitle || "Voor wie");
+
+      // Render afbeeldingen in secties
+      const heroImgContainer = $("#hero-image-container");
+      if (heroImgContainer) {
+        heroImgContainer.replaceChildren();
+        renderImageWithCaption(DATA.heroImage, heroImgContainer, 'img-center');
+      }
+
+      const oneLinerImgContainer = $("#one-liner-image-container");
+      if (oneLinerImgContainer) {
+        oneLinerImgContainer.replaceChildren();
+        renderImageWithCaption(DATA.oneLinerImage, oneLinerImgContainer, 'img-center');
+      }
+
+      const audienceImgContainer = $("#audience-image-container");
+      if (audienceImgContainer) {
+        audienceImgContainer.replaceChildren();
+        renderImageWithCaption(DATA.audienceImage, audienceImgContainer, 'img-center');
+      }
+
+      const planLeadImgContainer = $("#plan-lead-image-container");
+      if (planLeadImgContainer) {
+        planLeadImgContainer.replaceChildren();
+        renderImageWithCaption(DATA.planLeadImage, planLeadImgContainer, 'img-center');
+      }
+
+      const disclaimerImgContainer = $("#disclaimer-image-container");
+      if (disclaimerImgContainer) {
+        disclaimerImgContainer.replaceChildren();
+        renderImageWithCaption(DATA.disclaimerImage, disclaimerImgContainer, 'img-center');
+      }
+
+      const privacyImgContainer = $("#privacy-image-container");
+      if (privacyImgContainer) {
+        privacyImgContainer.replaceChildren();
+        renderImageWithCaption(DATA.privacyImage, privacyImgContainer, 'img-center');
+      }
 
       document.querySelectorAll(".js-booking").forEach((el) => {
         el.setAttribute("href", bookingHref());
@@ -866,15 +943,61 @@
       if (event.target === dialog) dialog.close();
     });
 
+    function getPageName() {
+      const path = window.location.pathname;
+      const parts = path.split('/').filter(p => p.trim());
+      if (parts.length === 0 || parts[0] === 'bbss-main') {
+        return 'home';
+      }
+      return parts[0] || 'home';
+    }
+
+    function renderImageWithCaption(imgData, container, className = '') {
+      if (!imgData || !imgData.image) return;
+      
+      const img = document.createElement('img');
+      img.src = imgData.image;
+      img.alt = imgData.imageAlt || '';
+      if (imgData.imageSize) {
+        img.classList.add(`img-size-${imgData.imageSize}`);
+      }
+      if (imgData.imageAlign) {
+        img.classList.add(`img-${imgData.imageAlign}`);
+      } else if (className) {
+        img.classList.add(className);
+      } else {
+        img.classList.add('img-center');
+      }
+      container.append(img);
+      
+      if (imgData.imageCaption) {
+        const caption = document.createElement('p');
+        caption.className = 'caption';
+        caption.textContent = imgData.imageCaption;
+        container.append(caption);
+      }
+    }
+
     async function init() {
+      const pageName = getPageName();
       try {
-        const res = await fetch(`admin/data/home.json?v=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`admin/data/${pageName}.json?v=${Date.now()}`, { cache: "no-store" });
         if (res.ok) {
           const json = await res.json();
           DATA = { ...DATA, ...json };
+          if (DATA.pageTitle) {
+            document.title = DATA.pageTitle;
+          }
+        } else {
+          console.warn(`Kon admin/data/${pageName}.json niet vinden, probeer home.json`);
+          const res2 = await fetch(`admin/data/home.json?v=${Date.now()}`, { cache: "no-store" });
+          if (res2.ok) {
+            const json2 = await res2.json();
+            DATA = { ...DATA, ...json2 };
+          }
         }
       } catch (e) {
-        console.warn("Kon admin/data/home.json niet laden, fallback actief:", e);
+        console.warn(`Kon admin/data/${pageName}.json niet laden, fallback actief:`, e);
       }
       render();
     }

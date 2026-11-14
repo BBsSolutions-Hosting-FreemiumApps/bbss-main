@@ -10,117 +10,176 @@ public_folder: "/bbss-main/assets/images"
 collections:
   - name: "paginas"
     label: "Pagina's"
-    files:
-      - name: "home"
-        label: "Startpagina"
-        file: "admin/data/home.json"
+    label_singular: "Pagina"
+    folder: "admin/data"
+    extension: "json"
+    format: "json"
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    fields:
+      - { label: "Pagina naam (voor in menu)", name: "name", widget: "string", hint: "Bijv: home, over-ons, contact" }
+      - { label: "Titel (in browser tab)", name: "pageTitle", widget: "string", required: false, hint: "Bijv: Over ons | BBsS" }
+      - { label: "Bedrijfsnaam (logo)", name: "siteName", widget: "string" }
+      - { label: "Kicker (boven hoofdtitel)", name: "kicker", widget: "string" }
+      - { label: "Hoofdtitel", name: "heroTitle", widget: "text" }
+      
+      # Hero sectie met optionele afbeelding
+      - { label: "Hero afbeelding", name: "heroImage", widget: "image", required: false }
+      - { label: "Hero afbeelding alt-tekst", name: "heroImageAlt", widget: "string", required: false }
+      - { label: "Hero afbeelding uitlijning", name: "heroImageAlign", widget: "select", options: ["center", "left", "right", "full"], default: "center", required: false }
+      - { label: "Hero afbeelding grootte", name: "heroImageSize", widget: "select", options: ["small", "normal", "large"], default: "normal", required: false }
+      - { label: "Hero afbeelding onderschrift", name: "heroImageCaption", widget: "string", required: false }
+      
+      - { label: "Introductietekst (One-liner)", name: "oneLiner", widget: "markdown" }
+      - { label: "OneLiner afbeelding", name: "oneLinerImage", widget: "image", required: false }
+      - { label: "OneLiner afbeelding alt", name: "oneLinerImageAlt", widget: "string", required: false }
+      - { label: "OneLiner afbeelding uitlijning", name: "oneLinerImageAlign", widget: "select", options: ["center", "left", "right", "full"], default: "center", required: false }
+      - { label: "OneLiner afbeelding grootte", name: "oneLinerImageSize", widget: "select", options: ["small", "normal", "large"], default: "normal", required: false }
+      - { label: "OneLiner afbeelding caption", name: "oneLinerImageCaption", widget: "string", required: false }
+
+      - { label: "Knoptekst (Plan werksessie)", name: "cta", widget: "string" }
+      - { label: "Boekingslink (URL, leeg = #plan)", name: "bookingUrl", widget: "string", required: false }
+      
+      # Doelgroep sectie met optionele afbeelding
+      - { label: "Doelgroep titel", name: "audienceTitle", widget: "string", default: "Voor wie" }
+      - { label: "Doelgroep (Voor wie)", name: "audience", widget: "markdown" }
+      - { label: "Doelgroep afbeelding", name: "audienceImage", widget: "image", required: false }
+      - { label: "Doelgroep afbeelding alt", name: "audienceImageAlt", widget: "string", required: false }
+      - { label: "Doelgroep afbeelding uitlijning", name: "audienceImageAlign", widget: "select", options: ["center", "left", "right", "full"], default: "center", required: false }
+      - { label: "Doelgroep afbeelding grootte", name: "audienceImageSize", widget: "select", options: ["small", "normal", "large"], default: "normal", required: false }
+      - { label: "Doelgroep afbeelding caption", name: "audienceImageCaption", widget: "string", required: false }
+
+      - { label: "Btw / KOR melding", name: "kor", widget: "string" }
+
+      - label: "Stappen (Zo werkt het)"
+        name: "steps"
+        widget: "list"
+        required: false
+        field: { label: "Stap", name: "step", widget: "string" }
+
+      - label: "Diensten & Prijzen"
+        name: "services"
+        widget: "list"
+        required: false
         fields:
-          - { label: "Bedrijfsnaam (logo)", name: "siteName", widget: "string" }
-          - { label: "Kicker (boven hoofdtitel)", name: "kicker", widget: "string" }
-          - { label: "Hoofdtitel", name: "heroTitle", widget: "text" }
-          - { label: "Introductietekst (One-liner)", name: "oneLiner", widget: "markdown" }
-          - { label: "Knoptekst (Plan werksessie)", name: "cta", widget: "string" }
-          - { label: "Boekingslink (URL, leeg = #plan)", name: "bookingUrl", widget: "string", required: false }
-          - { label: "Doelgroep (Voor wie)", name: "audience", widget: "markdown" }
-          - { label: "Btw / KOR melding", name: "kor", widget: "string" }
+          - { label: "Titel", name: "title", widget: "string" }
+          - { label: "Prijs", name: "price", widget: "string" }
+          - { label: "Eenheid (bijv. eenmalig / per maand)", name: "unit", widget: "string" }
+          - { label: "Uitgelicht kader", name: "featured", widget: "boolean", default: false }
+          - { label: "Beschrijving", name: "text", widget: "markdown" }
+          - { label: "FAQ-nummer voor 'Korte uitleg' (0-based, optioneel)", name: "info", widget: "number", required: false }
+          - { label: "Dienst afbeelding", name: "image", widget: "image", required: false }
+          - { label: "Dienst afbeelding alt", name: "imageAlt", widget: "string", required: false }
+          - { label: "Dienst afbeelding uitlijning", name: "imageAlign", widget: "select", options: ["center", "left", "right"], default: "center", required: false }
+          - { label: "Dienst afbeelding grootte", name: "imageSize", widget: "select", options: ["small", "normal", "large"], default: "small", required: false }
+          - { label: "Dienst afbeelding caption", name: "imageCaption", widget: "string", required: false }
 
-          - label: "Stappen (Zo werkt het)"
-            name: "steps"
-            widget: "list"
-            field: { label: "Stap", name: "step", widget: "string" }
+      - { label: "Plan sectie tekst", name: "planLead", widget: "markdown" }
+      - { label: "Plan sectie afbeelding", name: "planLeadImage", widget: "image", required: false }
+      - { label: "Plan sectie afbeelding alt", name: "planLeadImageAlt", widget: "string", required: false }
+      - { label: "Plan sectie afbeelding uitlijning", name: "planLeadImageAlign", widget: "select", options: ["center", "left", "right", "full"], default: "center", required: false }
+      - { label: "Plan sectie afbeelding grootte", name: "planLeadImageSize", widget: "select", options: ["small", "normal", "large"], default: "normal", required: false }
+      - { label: "Plan sectie afbeelding caption", name: "planLeadImageCaption", widget: "string", required: false }
 
-          - label: "Diensten & Prijzen"
-            name: "services"
-            widget: "list"
+      - label: "Veelgestelde vragen (FAQ)"
+        name: "faq"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Vraag", name: "q", widget: "string" }
+          - { label: "Volledig antwoord", name: "a", widget: "markdown" }
+          - { label: "Korte uitleg (pop-up bij prijs)", name: "popup", widget: "text" }
+          - { label: "FAQ afbeelding", name: "image", widget: "image", required: false }
+          - { label: "FAQ afbeelding alt", name: "imageAlt", widget: "string", required: false }
+          - { label: "FAQ afbeelding uitlijning", name: "imageAlign", widget: "select", options: ["center", "left", "right"], default: "center", required: false }
+          - { label: "FAQ afbeelding caption", name: "imageCaption", widget: "string", required: false }
+
+      - label: "Ook mogelijk (Extras)"
+        name: "extras"
+        widget: "list"
+        required: false
+        field: { label: "Extra regel", name: "extra", widget: "markdown" }
+
+      - { label: "Disclaimer", name: "disclaimer", widget: "markdown" }
+      - { label: "Disclaimer afbeelding", name: "disclaimerImage", widget: "image", required: false }
+      - { label: "Disclaimer afbeelding alt", name: "disclaimerImageAlt", widget: "string", required: false }
+      - { label: "Disclaimer afbeelding uitlijning", name: "disclaimerImageAlign", widget: "select", options: ["center", "left", "right", "full"], default: "center", required: false }
+      - { label: "Disclaimer afbeelding caption", name: "disclaimerImageCaption", widget: "string", required: false }
+
+      - { label: "Privacyverklaring", name: "privacy", widget: "markdown" }
+      - { label: "Privacy afbeelding", name: "privacyImage", widget: "image", required: false }
+      - { label: "Privacy afbeelding alt", name: "privacyImageAlt", widget: "string", required: false }
+      - { label: "Privacy afbeelding uitlijning", name: "privacyImageAlign", widget: "select", options: ["center", "left", "right", "full"], default: "center", required: false }
+      - { label: "Privacy afbeelding caption", name: "privacyImageCaption", widget: "string", required: false }
+
+      - { label: "Footer tekst", name: "footer", widget: "string" }
+
+      # WordPress-achtige page builder blokken voor elke pagina
+      - label: "Aangepaste secties (WordPress-achtige blokken)"
+        name: "customSections"
+        widget: "list"
+        required: false
+        types:
+          - label: "Tekstblok"
+            name: "text"
+            widget: "object"
             fields:
-              - { label: "Titel", name: "title", widget: "string" }
-              - { label: "Prijs", name: "price", widget: "string" }
-              - { label: "Eenheid (bijv. eenmalig / per maand)", name: "unit", widget: "string" }
-              - { label: "Uitgelicht kader", name: "featured", widget: "boolean", default: false }
-              - { label: "Beschrijving", name: "text", widget: "markdown" }
-              - { label: "FAQ-nummer voor 'Korte uitleg' (0-based, optioneel)", name: "info", widget: "number", required: false }
+              - { label: "Sectie ID (optioneel, voor ankerlink)", name: "sectionId", widget: "string", required: false }
+              - { label: "Titel", name: "title", widget: "string", required: false }
+              - { label: "Titel ID (voor aria-labelledby)", name: "titleId", widget: "string", required: false }
+              - { label: "Inhoud (markdown)", name: "content", widget: "markdown" }
+              - { label: "Type", name: "type", widget: "hidden", default: "text" }
 
-          - { label: "Plan sectie tekst", name: "planLead", widget: "markdown" }
-
-          - label: "Veelgestelde vragen (FAQ)"
-            name: "faq"
-            widget: "list"
+          - label: "Afbeelding met tekst"
+            name: "image_text"
+            widget: "object"
             fields:
-              - { label: "Vraag", name: "q", widget: "string" }
-              - { label: "Volledig antwoord", name: "a", widget: "markdown" }
-              - { label: "Korte uitleg (pop-up bij prijs)", name: "popup", widget: "text" }
+              - { label: "Sectie ID (optioneel)", name: "sectionId", widget: "string", required: false }
+              - { label: "Titel", name: "title", widget: "string", required: false }
+              - { label: "Titel ID", name: "titleId", widget: "string", required: false }
+              - { label: "Afbeelding", name: "image", widget: "image", required: false }
+              - { label: "Afbeelding alt-tekst", name: "imageAlt", widget: "string", required: false }
+              - { label: "Afbeeldingsuitlijning", name: "imageAlign", widget: "select", options: ["left", "right", "center", "full"], default: "left" }
+              - { label: "Afbeeldingsgrootte", name: "imageSize", widget: "select", options: ["small", "normal", "large"], default: "normal", required: false }
+              - { label: "Onderschrift (caption)", name: "imageCaption", widget: "string", required: false }
+              - { label: "Tekst (markdown)", name: "text", widget: "markdown" }
+              - { label: "Type", name: "type", widget: "hidden", default: "image_text" }
 
-          - label: "Ook mogelijk (Extras)"
-            name: "extras"
-            widget: "list"
-            field: { label: "Extra regel", name: "extra", widget: "markdown" }
+          - label: "Hero sectie"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Sectie ID", name: "sectionId", widget: "string", required: false }
+              - { label: "Kicker (kleine intro boven titel)", name: "kicker", widget: "string", required: false }
+              - { label: "Titel", name: "title", widget: "string", required: false }
+              - { label: "Inhoud (markdown)", name: "content", widget: "markdown", required: false }
+              - { label: "Afbeelding", name: "image", widget: "image", required: false }
+              - { label: "Afbeelding alt-tekst", name: "imageAlt", widget: "string", required: false }
+              - { label: "Afbeeldingsuitlijning", name: "imageAlign", widget: "select", options: ["center", "left", "right", "full"], default: "center" }
+              - { label: "Afbeeldingsgrootte", name: "imageSize", widget: "select", options: ["small", "normal", "large"], default: "normal", required: false }
+              - { label: "Onderschrift (caption)", name: "imageCaption", widget: "string", required: false }
+              - { label: "Type", name: "type", widget: "hidden", default: "hero" }
 
-          - { label: "Disclaimer", name: "disclaimer", widget: "markdown" }
-          - { label: "Privacyverklaring", name: "privacy", widget: "markdown" }
-          - { label: "Footer tekst", name: "footer", widget: "string" }
-
-          - label: "Aangepaste secties (WordPress-achtige blokken)"
-            name: "customSections"
-            widget: "list"
-            required: false
-            types:
-              - label: "Tekstblok"
-                name: "text"
-                widget: "object"
-                fields:
-                  - { label: "Sectie ID (optioneel, voor ankerlink)", name: "sectionId", widget: "string", required: false }
-                  - { label: "Titel", name: "title", widget: "string", required: false }
-                  - { label: "Titel ID (voor aria-labelledby)", name: "titleId", widget: "string", required: false }
-                  - { label: "Inhoud (markdown)", name: "content", widget: "markdown" }
-                  - { label: "Type", name: "type", widget: "hidden", default: "text" }
-
-              - label: "Afbeelding met tekst"
-                name: "image_text"
-                widget: "object"
-                fields:
-                  - { label: "Sectie ID (optioneel)", name: "sectionId", widget: "string", required: false }
-                  - { label: "Titel", name: "title", widget: "string", required: false }
-                  - { label: "Titel ID", name: "titleId", widget: "string", required: false }
-                  - { label: "Afbeelding", name: "image", widget: "image", required: false }
-                  - { label: "Afbeelding alt-tekst", name: "imageAlt", widget: "string", required: false }
-                  - { label: "Afbeeldingsuitlijning", name: "imageAlign", widget: "select", options: ["left", "right", "center", "full"], default: "left" }
-                  - { label: "Afbeeldingsgrootte", name: "imageSize", widget: "select", options: ["small", "normal", "large"], default: "normal", required: false }
-                  - { label: "Onderschrift (caption)", name: "imageCaption", widget: "string", required: false }
-                  - { label: "Tekst (markdown)", name: "text", widget: "markdown" }
-                  - { label: "Type", name: "type", widget: "hidden", default: "image_text" }
-
-              - label: "Hero sectie"
-                name: "hero"
-                widget: "object"
-                fields:
-                  - { label: "Sectie ID", name: "sectionId", widget: "string", required: false }
-                  - { label: "Kicker (kleine intro boven titel)", name: "kicker", widget: "string", required: false }
-                  - { label: "Titel", name: "title", widget: "string", required: false }
-                  - { label: "Inhoud (markdown)", name: "content", widget: "markdown", required: false }
-                  - { label: "Afbeelding", name: "image", widget: "image", required: false }
-                  - { label: "Afbeelding alt-tekst", name: "imageAlt", widget: "string", required: false }
-                  - { label: "Afbeeldingsgrootte", name: "imageSize", widget: "select", options: ["small", "normal", "large"], default: "normal", required: false }
-                  - { label: "Onderschrift (caption)", name: "imageCaption", widget: "string", required: false }
-                  - { label: "Type", name: "type", widget: "hidden", default: "hero" }
-
-              - label: "Kaartjes (bijv. diensten)"
+          - label: "Kaartjes (bijv. diensten)"
+            name: "cards"
+            widget: "object"
+            fields:
+              - { label: "Sectie ID", name: "sectionId", widget: "string", required: false }
+              - { label: "Titel", name: "title", widget: "string", required: false }
+              - { label: "Titel ID", name: "titleId", widget: "string", required: false }
+              - label: "Kaartjes"
                 name: "cards"
-                widget: "object"
+                widget: "list"
                 fields:
-                  - { label: "Sectie ID", name: "sectionId", widget: "string", required: false }
-                  - { label: "Titel", name: "title", widget: "string", required: false }
-                  - { label: "Titel ID", name: "titleId", widget: "string", required: false }
-                  - label: "Kaartjes"
-                    name: "cards"
-                    widget: "list"
-                    fields:
-                      - { label: "Titel", name: "title", widget: "string" }
-                      - { label: "Prijs", name: "price", widget: "string", required: false }
-                      - { label: "Eenheid", name: "unit", widget: "string", required: false }
-                      - { label: "Uitgelicht", name: "featured", widget: "boolean", default: false }
-                      - { label: "Beschrijving (markdown)", name: "text", widget: "markdown", required: false }
-                      - { label: "Afbeelding", name: "image", widget: "image", required: false }
-                      - { label: "Afbeelding alt-tekst", name: "imageAlt", widget: "string", required: false }
-                      - { label: "Afbeeldingsgrootte", name: "imageSize", widget: "select", options: ["small", "normal", "large"], default: "normal", required: false }
-                      - { label: "Onderschrift (caption)", name: "imageCaption", widget: "string", required: false }
-                  - { label: "Type", name: "type", widget: "hidden", default: "cards" }
+                  - { label: "Titel", name: "title", widget: "string" }
+                  - { label: "Prijs", name: "price", widget: "string", required: false }
+                  - { label: "Eenheid", name: "unit", widget: "string", required: false }
+                  - { label: "Uitgelicht", name: "featured", widget: "boolean", default: false }
+                  - { label: "Beschrijving (markdown)", name: "text", widget: "markdown", required: false }
+                  - { label: "Afbeelding", name: "image", widget: "image", required: false }
+                  - { label: "Afbeelding alt-tekst", name: "imageAlt", widget: "string", required: false }
+                  - { label: "Afbeeldingsuitlijning", name: "imageAlign", widget: "select", options: ["center", "left", "right"], default: "center", required: false }
+                  - { label: "Afbeeldingsgrootte", name: "imageSize", widget: "select", options: ["small", "normal", "large"], default: "small", required: false }
+                  - { label: "Onderschrift (caption)", name: "imageCaption", widget: "string", required: false }
+              - { label: "Type", name: "type", widget: "hidden", default: "cards" }
