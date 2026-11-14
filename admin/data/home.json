@@ -1,15 +1,19 @@
 {
   "siteName": "BBsS · BenBuilds Solutions",
-  "kicker": "Slim werken met AI",
+  "kicker": "Slim werken met Ai's",
+  "heroTitle": "Wij richten AIi's EY voor je in op je eigen mail of formulier, en houden het elke maand bij.",
+  "oneLiner": "Van binnenkomende offerteaanvraag naar een gecontroleerd conceptantwoord. Wij richten één werkwijze in op je eigen mail of formulier, met je eigen sjablonen. Jij controleert en verstuurt. Wij houden het daarna bij, en je kunt maandelijks opzeggen.",
   "cta": "Plan een werksessie",
   "bookingUrl": "",
-  "kor": "Geen btw (kleineondernemersregeling).",
-  "footer": "© 2026 BBsS · BenBuilds Solutions",
-  "heroTitle": "Wij richten AI voor je in op je eigen mail of formulier, en houden het elke maand bij.",
-  "oneLiner": "Van binnenkomende offerteaanvraag naar een gecontroleerd conceptantwoord. Wij richten één werkwijze in op je eigen mail of formulier, met je eigen sjablonen. Jij controleert en verstuurt. Wij houden het daarna bij, en je kunt maandelijks opzeggen.",
   "audience": "Voor zzp’ers en kleine bedrijven (tot ongeveer 10 mensen) in Nederland en Vlaanderen. Extra aandacht voor bouw, installatie en hoveniers.",
-  "planLead": "Werk 2 uur online, 1-op-1, aan je eigen offertes. Je ziet hoe het offertehulpje werkt en of het bij je past. Neem je daarna het pakket, dan gaat de €149 van de inrichting af (binnen 30 dagen).",
-  "privacy": "Wij gebruiken alleen de gegevens die nodig zijn om de werkwijze in te richten en bij te houden. Jij blijft verantwoordelijk voor de klantdata in je eigen mail of formulier. Er gaat niets weg zonder jouw akkoord.",
+  "kor": "Geen btw (kleineondernemersregeling).",
+  "steps": [
+    "Een offerteaanvraag komt binnen op je mail of formulier.",
+    "De aanvraag wordt samengevat.",
+    "Ontbrekende informatie wordt gemarkeerd.",
+    "Er komt een conceptantwoord klaar.",
+    "Jij controleert en verstuurt."
+  ],
   "services": [
     {
       "title": "AI-werksessie",
@@ -52,17 +56,7 @@
       "info": null
     }
   ],
-  "steps": [
-    "Een offerteaanvraag komt binnen op je mail of formulier.",
-    "De aanvraag wordt samengevat.",
-    "Ontbrekende informatie wordt gemarkeerd.",
-    "Er komt een conceptantwoord klaar.",
-    "Jij controleert en verstuurt."
-  ],
-  "extras": [
-    "Ook mogelijk, los van dit aanbod: een website op maat, of een goedkope doe-het-zelf-site via BenBuilds App."
-  ],
-  "disclaimer": "Er gaat niets weg zonder jouw akkoord. We beloven geen vaste tijd- of omzetwinst; resultaten verschillen per bedrijf. Je AI-abonnement sluit je zelf af en betaal je zelf.",
+  "planLead": "Werk 2 uur online, 1-op-1, aan je eigen offertes. Je ziet hoe het offertehulpje werkt en of het bij je past. Neem je daarna het pakket, dan gaat de €149 van de inrichting af (binnen 30 dagen).",
   "faq": [
     {
       "q": "Wat is een AI-hulpje?",
@@ -94,5 +88,11 @@
       "a": "De EU-AI-verordening kan van jouw bedrijf een inspanningsplicht vragen, bijvoorbeeld dat je weet waar je AI gebruikt en daar zorgvuldig mee omgaat. Wij leggen de werkwijze uit in gewone taal en geven een spiekbriefje. Wij beloven geen verplicht certificaat en zeggen niet dat je daarmee aan de wet voldoet. Of en hoe de regels voor jouw situatie gelden, beoordeel je zelf of met een adviseur.",
       "popup": "De verordening kan een inspanningsplicht vragen: weten waar je AI gebruikt en daar zorgvuldig mee omgaat. Wij leggen de werkwijze uit. Wij beloven geen verplicht certificaat en zeggen niet dat je aan de wet voldoet."
     }
-  ]
+  ],
+  "extras": [
+    "Ook mogelijk, los van dit aanbod: een website op maat, of een goedkope doe-het-zelf-site via BenBuilds App."
+  ],
+  "disclaimer": "Er gaat niets weg zonder jouw akkoord. We beloven geen vaste tijd- of omzetwinst; resultaten verschillen per bedrijf. Je AI-abonnement sluit je zelf af en betaal je zelf.",
+  "privacy": "Wij gebruiken alleen de gegevens die nodig zijn om de werkwijze in te richten en bij te houden. Jij blijft verantwoordelijk voor de klantdata in je eigen mail of formulier. Er gaat niets weg zonder jouw akkoord.",
+  "footer": "© 2026 BBsS · BenBuilds Solutions"
 }
