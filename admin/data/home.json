@@ -1,49 +1,53 @@
-{
-  "titel": "Slim werken met AI",
-  "subtitel": "Wij richten AI voor je in op je eigen mail of formulier, en houden het elke maand bij. Jij controleert en verstuurt zelf.",
-  "knop_tekst": "Neem contact op",
-  "afbeelding": "",
-  "doelgroep_titel": "Voor wie?",
-  "audience": "Voor ondernemers en kleine teams die tijd willen besparen op terugkerende e-mails, offertes en klantvragen zonder de controle uit handen te geven.",
-  "werkwijze_titel": "Zo werkt het",
-  "steps": [
-    {
-      "titel": "1. Kennismaking & inventarisatie",
-      "beschrijving": "We kijken samen welke berichten of formulieren de meeste tijd kosten."
-    },
-    {
-      "titel": "2. Inrichting op maat",
-      "beschrijving": "Wij bouwen de AI-workflow in jouw eigen omgeving en stijl."
-    },
-    {
-      "titel": "3. Jij controleert en verstuurt",
-      "beschrijving": "De concepten staan klaar; jij houdt altijd de regie en wij onderhouden het systeem maandelijks."
-    }
-  ],
-  "diensten_titel": "Wat je kunt afnemen",
-  "services": [
-    {
-      "titel": "AI E-mailassistent",
-      "beschrijving": "Automatische conceptantwoorden in jouw eigen schrijfstijl."
-    },
-    {
-      "titel": "Formulier- & Offerteflow",
-      "beschrijving": "Aanvragen direct samenvatten en klaarzetten als conceptofferte."
-    }
-  ],
-  "plan_titel": "Klaar om te starten?",
-  "planLead": "Plan een korte kennismaking van 20 minuten en ontdek wat we direct voor je kunnen automatiseren.",
-  "cta": "Plan een kennismaking",
-  "cta_link": "#contact",
-  "faq_titel": "Veelgestelde vragen",
-  "faqs": [
-    {
-      "vraag": "Worden e-mails automatisch zonder mijn toestemming verstuurd?",
-      "antwoord": "Nee, nooit. AI zet het concept voor je klaar; jij leest het na en klikt zelf op verzenden."
-    },
-    {
-      "vraag": "Moet ik overstappen naar nieuwe software?",
-      "antwoord": "Nee, we sluiten zoveel mogelijk aan op je bestaande mail- en formulieromgeving."
-    }
-  ]
-}
+backend:
+  name: github
+  repo: BBsSolutions-Hosting-FreemiumApps/bbss-main
+  branch: main
+  base_url: https://sveltia-cms-auth.ecodorpgezocht.workers.dev
+
+media_folder: "assets/images"
+public_folder: "/bbss-main/assets/images"
+
+collections:
+  - name: "paginas"
+    label: "Pagina's"
+    files:
+      - name: "home"
+        label: "Startpagina"
+        file: "admin/data/home.json"
+        fields:
+          - { label: "Hoofdtitel", name: "titel", widget: "string" }
+          - { label: "Subtitel", name: "subtitel", widget: "text" }
+          - { label: "Hoofdknop tekst", name: "knop_tekst", widget: "string" }
+          - { label: "Hero afbeelding", name: "afbeelding", widget: "image", required: false }
+
+          - { label: "Sectie: Doelgroep titel", name: "doelgroep_titel", widget: "string" }
+          - { label: "Sectie: Doelgroep tekst", name: "audience", widget: "text" }
+
+          - { label: "Sectie: Werkwijze titel", name: "werkwijze_titel", widget: "string" }
+          - label: "Stappen (Zo werkt het)"
+            name: "steps"
+            widget: "list"
+            fields:
+              - { label: "Stap titel", name: "titel", widget: "string" }
+              - { label: "Beschrijving", name: "beschrijving", widget: "text" }
+
+          - { label: "Sectie: Diensten titel", name: "diensten_titel", widget: "string" }
+          - label: "Diensten"
+            name: "services"
+            widget: "list"
+            fields:
+              - { label: "Dienst naam", name: "titel", widget: "string" }
+              - { label: "Beschrijving", name: "beschrijving", widget: "text" }
+
+          - { label: "Sectie: Plan / CTA titel", name: "plan_titel", widget: "string" }
+          - { label: "Sectie: Plan / CTA tekst", name: "planLead", widget: "text" }
+          - { label: "Plan knoptekst", name: "cta", widget: "string" }
+          - { label: "Plan knoplink", name: "cta_link", widget: "string" }
+
+          - { label: "Sectie: FAQ titel", name: "faq_titel", widget: "string" }
+          - label: "Veelgestelde vragen"
+            name: "faqs"
+            widget: "list"
+            fields:
+              - { label: "Vraag", name: "vraag", widget: "string" }
+              - { label: "Antwoord", name: "antwoord", widget: "text" }
