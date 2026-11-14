@@ -1,13 +1,587 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="nl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex" />
-    <title>Content Beheer - BBs Solutions</title>
-    <link href="config.yml" type="application/yaml" rel="cms-config-url" />
-  </head>
-  <body>
-    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" type="module"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wij richten AI voor je in op je eigen mail of formulier, en houden het elke maand bij. Jij controleert en verstuurt zelf.">
+  <title>Slim werken met AI | BBsS · BenBuilds Solutions</title>
+  
+  <!-- Markdown parser om de opmaak vanuit de Sveltia editor te kunnen tonen -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <style>
+    :root {
+      --paars: #5F2EAA;
+      --paars-donker: #47207F;
+      --paars-diep: #2F1554;
+      --grafiet: #24252B;
+      --staal: #4B505A;
+      --staal-rand: #646A75;
+      --aluminium: #C3C7CF;
+      --wit: #FFFFFF;
+      --rood: #B3261E;
+      --bg: #F4F2F7;
+      --kaart: #FFFFFF;
+      --lijn: #E4E1EA;
+      --radius: 14px;
+      --max: 68rem;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--grafiet);
+      background: var(--bg);
+    }
+    img, svg { display: block; }
+    a { color: var(--paars-donker); }
+    a:hover { color: var(--paars); }
+    :focus-visible {
+      outline: 3px solid var(--paars);
+      outline-offset: 3px;
+    }
+    .wrap {
+      width: min(100% - 2rem, var(--max));
+      margin-inline: auto;
+    }
+    header.site {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--wit) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--lijn);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--grafiet);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .logo-mark {
+      flex: 0 0 auto;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0.45rem;
+      background: linear-gradient(160deg, var(--paars) 0%, var(--paars-diep) 100%);
+      color: var(--wit);
+      display: grid;
+      place-items: center;
+      font-size: 0.62rem;
+      font-weight: 800;
+    }
+    nav.primary {
+      display: none;
+      gap: 1.1rem;
+    }
+    nav.primary a {
+      text-decoration: none;
+      color: var(--staal);
+      font-size: 0.95rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.75rem 1.2rem;
+      font: inherit;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+      background: var(--paars);
+      color: var(--wit);
+    }
+    .btn:hover { background: var(--paars-donker); color: var(--wit); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--paars-diep);
+      border: 1px solid var(--aluminium);
+    }
+    .btn-ghost:hover { background: var(--wit); color: var(--paars-diep); }
+    .btn-sm { padding: 0.55rem 0.95rem; font-size: 0.95rem; }
+    .hero { padding: 2.5rem 0 3rem; }
+    .hero-card {
+      background: var(--kaart);
+      border: 1px solid var(--lijn);
+      border-radius: 22px;
+      padding: 1.6rem 1.35rem 1.8rem;
+      box-shadow: 0 1px 0 var(--wit) inset, 0 12px 30px color-mix(in srgb, var(--paars-diep) 6%, transparent);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, var(--paars), var(--paars-diep));
+    }
+    .kicker {
+      margin: 0 0 0.7rem;
+      color: var(--paars);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.2; }
+    h1 { margin: 0 0 1rem; font-size: clamp(1.7rem, 5vw, 2.55rem); }
+    h2 { margin: 0 0 1rem; font-size: clamp(1.35rem, 3vw, 1.75rem); }
+    h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    section.block { padding: 0.5rem 0 2.75rem; }
+    .audience {
+      background: var(--kaart);
+      border: 1px solid var(--lijn);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.25rem;
+    }
+    .steps { display: grid; gap: 0.7rem; }
+    .step {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.85rem;
+      align-items: start;
+      background: var(--kaart);
+      border: 1px solid var(--lijn);
+      border-radius: var(--radius);
+      padding: 0.95rem 1rem;
+    }
+    .step-nr {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--paars-diep);
+      color: var(--wit);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .step p { margin: 0; }
+    .cards {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+    .card {
+      background: var(--kaart);
+      border: 1px solid var(--lijn);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.15rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .card.featured {
+      border-color: color-mix(in srgb, var(--paars) 45%, var(--lijn));
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--paars) 12%, transparent);
+    }
+    .price {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0.15rem 0 0.35rem;
+    }
+    .price span { font-size: 0.95rem; font-weight: 600; color: var(--staal); }
+    .kor { margin: 0 0 0.7rem; font-size: 0.88rem; color: var(--staal); }
+    .info-btn {
+      margin-top: 0.55rem;
+      align-self: start;
+      border: 0;
+      background: transparent;
+      color: var(--paars-donker);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 650;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+    .faq-list { display: grid; gap: 0.55rem; }
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--kaart);
+      border: 1px solid var(--lijn);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      font: inherit;
+      font-weight: 650;
+      color: var(--grafiet);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+    .faq-btn::after { content: "+"; color: var(--paars); font-weight: 700; }
+    .extras { display: grid; gap: 0.7rem; }
+    .extra {
+      padding: 0.85rem 1rem;
+      border-left: 3px solid var(--aluminium);
+      background: var(--kaart);
+    }
+    .disclaimer {
+      background: var(--kaart);
+      border: 1px solid var(--lijn);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+    }
+    .privacy {
+      background: var(--kaart);
+      border: 1px solid var(--lijn);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+    }
+    .privacy h2 { margin-bottom: 0.55rem; }
+    footer.site {
+      border-top: 1px solid var(--lijn);
+      padding: 1.4rem 0 2.2rem;
+      color: var(--staal);
+      font-size: 0.92rem;
+    }
+    footer.site .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.2rem;
+      justify-content: space-between;
+    }
+    footer.site a { color: inherit; }
+    dialog {
+      width: min(36rem, calc(100vw - 2rem));
+      border: 1px solid var(--lijn);
+      border-radius: 16px;
+      padding: 1.25rem 1.2rem 1.3rem;
+      box-shadow: 0 20px 50px color-mix(in srgb, var(--grafiet) 25%, transparent);
+    }
+    dialog::backdrop { background: color-mix(in srgb, var(--paars-diep) 45%, black 20%); }
+    dialog h2 { font-size: 1.2rem; }
+    .dialog-close {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.7rem;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--staal);
+    }
+
+    /* Stijlen voor de Markdown (WYSIWYG) elementen zodat foto's en tekst er goed uitzien */
+    .md-content { color: var(--staal); }
+    .md-content p { margin: 0 0 1rem; }
+    .md-content p:last-child { margin-bottom: 0; }
+    .md-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+    .one-liner { max-width: 42rem; margin-bottom: 1.25rem; }
+    .lede { max-width: 42rem; margin-bottom: 1.25rem; }
+
+    @media (min-width: 700px) {
+      nav.primary { display: flex; }
+      .hero { padding-top: 3.2rem; }
+      .hero-card { padding: 2.3rem 2.4rem 2.4rem 2.6rem; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .step:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 1100px) {
+      .cards { grid-template-columns: repeat(5, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">BBsS</span>
+        <span data-bind="siteName"></span>
+      </a>
+      <nav class="primary" aria-label="Hoofdmenu">
+        <a href="#werkwijze">Zo werkt het</a>
+        <a href="#diensten">Prijzen</a>
+        <a href="#faq">Vragen</a>
+      </nav>
+      <a class="btn btn-sm js-booking" href="#plan" data-bind="cta"></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-card">
+          <p class="kicker" data-bind="kicker"></p>
+          <h1 data-bind="heroTitle"></h1>
+          <div class="one-liner md-content" data-bind="oneLiner"></div>
+          <div class="hero-actions">
+            <a class="btn js-booking" href="#plan" data-bind="cta"></a>
+            <a class="btn btn-ghost" href="#diensten">Bekijk de prijzen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="voor-wie" aria-labelledby="voor-wie-titel">
+      <div class="wrap">
+        <div class="audience">
+          <h2 id="voor-wie-titel">Voor wie</h2>
+          <div class="md-content" data-bind="audience"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="werkwijze" aria-labelledby="werkwijze-titel">
+      <div class="wrap">
+        <h2 id="werkwijze-titel">Zo werkt het</h2>
+        <div class="steps" id="steps"></div>
+      </div>
+    </section>
+
+    <section class="block" id="diensten" aria-labelledby="diensten-titel">
+      <div class="wrap">
+        <h2 id="diensten-titel">Wat je kunt afnemen</h2>
+        <p class="kor" data-bind="kor"></p>
+        <div class="cards" id="services"></div>
+      </div>
+    </section>
+
+    <section class="block" id="plan" aria-labelledby="plan-titel">
+      <div class="wrap">
+        <div class="hero-card">
+          <h2 id="plan-titel" data-bind="cta"></h2>
+          <div class="lede md-content" data-bind="planLead"></div>
+          <a class="btn js-booking" href="#plan" data-bind="cta"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq" aria-labelledby="faq-titel">
+      <div class="wrap">
+        <h2 id="faq-titel">Veelgestelde vragen</h2>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+
+    <section class="block" id="extras" aria-labelledby="extras-titel">
+      <div class="wrap">
+        <h2 id="extras-titel">Ook mogelijk</h2>
+        <div class="extras" id="extras-list"></div>
+      </div>
+    </section>
+
+    <section class="block" id="disclaimer">
+      <div class="wrap">
+        <div class="disclaimer md-content" data-bind="disclaimer"></div>
+      </div>
+    </section>
+
+    <section class="block" id="privacy" aria-labelledby="privacy-titel">
+      <div class="wrap">
+        <div class="privacy">
+          <h2 id="privacy-titel">Privacyverklaring</h2>
+          <div class="md-content" data-bind="privacy"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span data-bind="footer"></span>
+      <a href="#privacy">Privacy</a>
+    </div>
+  </footer>
+
+  <dialog id="faq-dialog" aria-labelledby="faq-dialog-title">
+    <button class="dialog-close" type="button" data-close aria-label="Sluiten">&times;</button>
+    <h2 id="faq-dialog-title"></h2>
+    <div id="faq-dialog-body" class="md-content" style="margin-bottom: 1.5rem;"></div>
+    <button class="btn btn-sm" type="button" data-close>Sluiten</button>
+  </dialog>
+
+  <noscript>
+    <p class="wrap">Schakel JavaScript in om de teksten en prijzen op deze pagina te zien.</p>
+  </noscript>
+
+  <script>
+    let DATA = {
+      siteName: "BBsS · BenBuilds Solutions",
+      kicker: "Slim werken met AI",
+      cta: "Plan een werksessie",
+      bookingUrl: "",
+      kor: "Geen btw (kleineondernemersregeling).",
+      footer: "© 2026 BBsS · BenBuilds Solutions",
+      heroTitle: "Wij richten AI voor je in op je eigen mail of formulier, en houden het elke maand bij.",
+      oneLiner: "Van binnenkomende offerteaanvraag naar een gecontroleerd conceptantwoord. Wij richten één werkwijze in op je eigen mail of formulier, met je eigen sjablonen. Jij controleert en verstuurt. Wij houden het daarna bij, en je kunt maandelijks opzeggen.",
+      audience: "Voor zzp’ers en kleine bedrijven (tot ongeveer 10 mensen) in Nederland en Vlaanderen. Extra aandacht voor bouw, installatie en hoveniers.",
+      planLead: "Werk 2 uur online, 1-op-1, aan je eigen offertes. Je ziet hoe het offertehulpje werkt en of het bij je past. Neem je daarna het pakket, dan gaat de €149 van de inrichting af (binnen 30 dagen).",
+      privacy: "Wij gebruiken alleen de gegevens die nodig zijn om de werkwijze in te richten en bij te houden. Jij blijft verantwoordelijk voor de klantdata in je eigen mail of formulier. Er gaat niets weg zonder jouw akkoord.",
+      services: [],
+      steps: [],
+      extras: [],
+      disclaimer: "Er gaat niets weg zonder jouw akkoord. We beloven geen vaste tijd- of omzetwinst; resultaten verschillen per bedrijf. Je AI-abonnement sluit je zelf af en betaal je zelf.",
+      faq: []
+    };
+
+    const $ = (sel, root = document) => root.querySelector(sel);
+
+    function setText(sel, value) {
+      document.querySelectorAll(sel).forEach((el) => { el.textContent = value ?? ""; });
+    }
+
+    // Nieuwe functie: zet de Markdown code uit Sveltia CMS om naar echte HTML/foto's
+    function setMarkdown(sel, value) {
+      document.querySelectorAll(sel).forEach((el) => {
+        el.innerHTML = value ? marked.parse(value) : "";
+      });
+    }
+
+    function bookingHref() {
+      const url = typeof DATA.bookingUrl === "string" ? DATA.bookingUrl.trim() : "";
+      return url || "#plan";
+    }
+
+    function openDialog(title, body) {
+      $("#faq-dialog-title").textContent = title;
+      // Zet de inhoud van de pop-up ook om via markdown
+      $("#faq-dialog-body").innerHTML = body ? marked.parse(body) : "";
+      if (typeof dialog.showModal === "function") dialog.showModal();
+    }
+
+    function render() {
+      // Normale, onopgemaakte velden
+      setText('[data-bind="siteName"]', DATA.siteName);
+      setText('[data-bind="kicker"]', DATA.kicker);
+      setText('[data-bind="heroTitle"]', DATA.heroTitle);
+      setText('[data-bind="cta"]', DATA.cta);
+      setText('[data-bind="kor"]', DATA.kor);
+      setText('[data-bind="footer"]', DATA.footer);
+
+      // Nieuw: Rich Text (Markdown) velden, zodat foto's en dikgedrukt werken
+      setMarkdown('[data-bind="oneLiner"]', DATA.oneLiner);
+      setMarkdown('[data-bind="audience"]', DATA.audience);
+      setMarkdown('[data-bind="planLead"]', DATA.planLead);
+      setMarkdown('[data-bind="disclaimer"]', DATA.disclaimer);
+      setMarkdown('[data-bind="privacy"]', DATA.privacy);
+
+      document.querySelectorAll(".js-booking").forEach((el) => {
+        el.setAttribute("href", bookingHref());
+      });
+
+      const steps = $("#steps");
+      steps.replaceChildren();
+      (DATA.steps || []).forEach((label, i) => {
+        const article = document.createElement("article");
+        article.className = "step";
+        article.innerHTML = `<span class="step-nr">${i + 1}</span><p></p>`;
+        article.querySelector("p").textContent = label;
+        steps.append(article);
+      });
+
+      const services = $("#services");
+      services.replaceChildren();
+      (DATA.services || []).forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card" + (item.featured ? " featured" : "");
+        
+        const h = document.createElement("h3");
+        h.textContent = item.title;
+        
+        const price = document.createElement("p");
+        price.className = "price";
+        price.append(item.price + " ", Object.assign(document.createElement("span"), { textContent: item.unit }));
+        
+        const text = document.createElement("div");
+        text.className = "md-content";
+        // Parsed markdown tekst in de dienstencards
+        text.innerHTML = item.text ? marked.parse(item.text) : "";
+        
+        card.append(h, price, text);
+        
+        if (item.info != null && DATA.faq && DATA.faq[item.info]) {
+          const info = document.createElement("button");
+          info.type = "button";
+          info.className = "info-btn";
+          info.textContent = "Korte uitleg";
+          info.addEventListener("click", () => {
+            const faq = DATA.faq[item.info];
+            // Korte popups zijn meestal onopgemaakt, maar openDialog kan markdown aan
+            openDialog(faq.q, faq.popup);
+          });
+          card.append(info);
+        }
+        services.append(card);
+      });
+
+      const extras = $("#extras-list");
+      extras.replaceChildren();
+      (DATA.extras || []).forEach((label) => {
+        const div = document.createElement("div");
+        div.className = "extra md-content";
+        div.innerHTML = label ? marked.parse(label) : "";
+        extras.append(div);
+      });
+
+      const faqList = $("#faq-list");
+      faqList.replaceChildren();
+      (DATA.faq || []).forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "faq-btn";
+        btn.textContent = item.q;
+        btn.setAttribute("aria-haspopup", "dialog");
+        // We sturen het uitgebreide antwoord (item.a) naar de openDialog functie
+        btn.addEventListener("click", () => openDialog(item.q, item.a));
+        faqList.append(btn);
+      });
+    }
+
+    const dialog = $("#faq-dialog");
+    dialog.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => dialog.close());
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    async function init() {
+      try {
+        const res = await fetch(`admin/data/home.json?v=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          DATA = { ...DATA, ...json };
+        }
+      } catch (e) {
+        console.warn("Kon admin/data/home.json niet laden, fallback actief:", e);
+      }
+      render();
+    }
+
+    init();
+  </script>
+</body>
 </html>
