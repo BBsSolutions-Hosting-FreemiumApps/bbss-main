@@ -8,22 +8,14 @@ media_folder: "assets/images"
 public_folder: "/bbss-main/assets/images"
 
 collections:
-  - name: "pages"
+  - name: "paginas"
     label: "Pagina's"
     files:
       - name: "home"
-        label: "Startpagina (index.html)"
-        file: "index.html"
+        label: "Startpagina"
+        file: "admin/data/home.json"
         fields:
-          - { label: "Titel", name: "title", widget: "string" }
-          - { label: "Inhoud", name: "body", widget: "markdown" }
-
-  - name: "posts"
-    label: "Berichten / Nieuws"
-    folder: "_posts"
-    create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    fields:
-      - { label: "Titel", name: "title", widget: "string" }
-      - { label: "Publicatiedatum", name: "date", widget: "datetime" }
-      - { label: "Tekst", name: "body", widget: "markdown" }
+          - { label: "Titel", name: "titel", widget: "string" }
+          - { label: "Subtitel", name: "subtitel", widget: "text" }
+          - { label: "Knoptekst", name: "knop_tekst", widget: "string" }
+          - { label: "Afbeelding", name: "afbeelding", widget: "image", required: false }
