@@ -390,6 +390,30 @@
     @media (min-width: 1100px) {
       .cards { grid-template-columns: repeat(5, 1fr); }
     }
+
+    /* Veiligheidscheck-formulier (leadmagneet) */
+    .vcheck-card {
+      background: var(--kaart);
+      border: 1px solid var(--lijn);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.35rem 1.6rem;
+      max-width: 42rem;
+    }
+    .vcheck-form { display: grid; gap: 1rem; margin: 1.25rem 0 0; }
+    .vcheck-form label { font-weight: 650; font-size: 0.95rem; }
+    .vcheck-form input[type="url"], .vcheck-form input[type="email"] {
+      display: block; width: 100%; margin-top: 0.3rem;
+      padding: 0.7rem 0.9rem; font: inherit; color: var(--grafiet);
+      background: var(--wit); border: 1px solid var(--aluminium); border-radius: 10px;
+    }
+    .vcheck-form input:focus-visible { outline: 3px solid var(--paars); outline-offset: 2px; }
+    .vcheck-consent { display: flex; align-items: flex-start; gap: 0.55rem; font-weight: 400; font-size: 0.92rem; color: var(--staal); }
+    .vcheck-consent input { margin-top: 0.3rem; }
+    .vcheck-msg { display: none; padding: 0.9rem 1rem; border-radius: 10px; font-size: 0.95rem; margin-top: 1rem; }
+    .vcheck-msg.ok { display: block; background: #EAF6EE; color: #14532D; }
+    .vcheck-msg.err { display: block; background: #FBEAEA; color: #7F1D1D; }
+    .vcheck-fijn { font-size: 0.85rem; color: var(--staal); margin: 1rem 0 0; }
+
   </style>
 </head>
 <body>
@@ -402,6 +426,7 @@
       <nav class="primary" aria-label="Hoofdmenu">
         <a href="#werkwijze">Zo werkt het</a>
         <a href="#diensten">Prijzen</a>
+        <a href="#veiligheidscheck">Veiligheidscheck</a>
         <a href="#faq">Vragen</a>
       </nav>
       <a class="btn btn-sm js-booking" href="#plan" data-bind="cta"></a>
@@ -450,6 +475,89 @@
       </div>
     </section>
 
+    <section class="block" id="veiligheidscheck" aria-labelledby="veiligheidscheck-titel">
+      <div class="wrap">
+        <div class="vcheck-card">
+          <h2 id="veiligheidscheck-titel">Gratis veiligheidscheck van je website</h2>
+          <p class="lede md-content">Hackers en oplichters vinden met AI razendsnel de zwakke plekken van een website. Wij checken gratis of de beveiliging van jouw site op orde is. Je krijgt een helder rapport in gewone taal, met hooguit drie dingen die je kunt verbeteren.</p>
+          <form class="vcheck-form" id="vcheck-form" novalidate>
+            <div>
+              <label for="vcheck-url">Je website</label>
+              <input type="url" id="vcheck-url" name="url" placeholder="bijv. mijnbedrijf.nl" autocomplete="url" required>
+            </div>
+            <div>
+              <label for="vcheck-email">Je e-mailadres</label>
+              <input type="email" id="vcheck-email" name="email" placeholder="naam@mijnbedrijf.nl" autocomplete="email" required>
+            </div>
+            <label class="vcheck-consent">
+              <input type="checkbox" id="vcheck-consent" name="consent" required>
+              <span>Ik geef BBs Solutions toestemming om deze website automatisch te controleren en mij het resultaat per e-mail te sturen.</span>
+            </label>
+            <input type="text" id="vcheck-hp" name="website_trefwoord" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;">
+            <button type="submit" class="btn" id="vcheck-submit">Check mijn website</button>
+          </form>
+          <div id="vcheck-msg" class="vcheck-msg" role="status" aria-live="polite"></div>
+          <p class="vcheck-fijn">De check bekijkt alleen bekende, van buiten zichtbare punten en is geen garantie op veiligheid. Eén check per website; je gegevens worden alleen gebruikt voor deze check en het rapport.</p>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      (function () {
+        // TODO: vervang deze URL door de productie-webhook-URL uit n8n
+        // (node "Veiligheidscheck aanvraag", na activeren van de workflow)
+        var WEBHOOK_URL = "https://n8n.hostastay.cloud/webhook/veiligheidscheck";
+        var form = document.getElementById("vcheck-form");
+        var msg = document.getElementById("vcheck-msg");
+        var btn = document.getElementById("vcheck-submit");
+        function show(text, ok) {
+          msg.textContent = text;
+          msg.className = "vcheck-msg " + (ok ? "ok" : "err");
+        }
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var url = document.getElementById("vcheck-url").value.trim();
+          var email = document.getElementById("vcheck-email").value.trim();
+          var consent = document.getElementById("vcheck-consent").checked;
+          var honeypot = document.getElementById("vcheck-hp").value;
+          if (!url || !email || !consent) {
+            show("Vul je website, je e-mailadres en het toestemmingsvinkje in.", false);
+            return;
+          }
+          if (honeypot) {
+            show("Je veiligheidscheck is gestart. Het rapport komt per e-mail.", true);
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = "Bezig met versturen…";
+          fetch(WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: url, email: email, consent: true })
+          })
+            .then(function (res) {
+              return res.json().catch(function () { return {}; }).then(function (data) {
+                return { ok: res.ok, data: data };
+              });
+            })
+            .then(function (result) {
+              if (result.ok && result.data && result.data.ok) {
+                show(result.data.message || "Je veiligheidscheck is gestart. Het rapport komt per e-mail.", true);
+                form.reset();
+              } else {
+                show((result.data && result.data.error) || "Er ging iets mis. Probeer het later opnieuw of mail naar b-t-w.top@proton.me.", false);
+              }
+            })
+            .catch(function () {
+              show("Er ging iets mis bij het versturen. Probeer het later opnieuw of mail naar b-t-w.top@proton.me.", false);
+            })
+            .then(function () {
+              btn.disabled = false;
+              btn.textContent = "Check mijn website";
+            });
+        });
+      })();
+    </script>
     <section class="block" id="plan" aria-labelledby="plan-titel">
       <div class="wrap">
         <div class="hero-card">
