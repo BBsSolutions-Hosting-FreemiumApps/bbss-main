@@ -1,0 +1,21 @@
+backend:
+  name: github
+  repo: BBsSolutions-Hosting-FreemiumApps/bbss-main
+  branch: main
+  base_url: https://JOUW-WORKER-NAAM.workers.dev
+
+media_folder: "images"
+public_folder: "images"
+
+collections:
+  - name: "paginas"
+    label: "Landingspagina"
+    files:
+      - name: "home"
+        label: "Slim werken met AI"
+        file: "data/home.json"
+        fields:
+          - { label: "Hoofdtitel", name: "titel", widget: "string" }
+          - { label: "Subtitel", name: "subtitel", widget: "text" }
+          - { label: "Knoptekst", name: "knop_tekst", widget: "string" }
+          - { label: "Hero afbeelding", name: "afbeelding", widget: "image", required: false }
