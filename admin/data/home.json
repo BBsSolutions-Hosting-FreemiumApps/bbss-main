@@ -1,49 +1,98 @@
 {
-  "titel": "Slim werken met Ai's",
-  "subtitel": "Wij richten Ai's EY I voor je in op je eigen mail of formulier, en houden het elke maand bij. Jij controleert en verstuurt zelf.",
-  "knop_tekst": "Neem contact op",
-  "afbeelding": "",
-  "doelgroep_titel": "Voor wie?",
-  "audience": "Voor ondernemers en kleine teams die tijd willen besparen op terugkerende e-mails, offertes en klantvragen zonder de controle uit handen te geven.",
-  "werkwijze_titel": "Zo werkt het",
-  "steps": [
-    {
-      "titel": "1. Kennismaking & inventarisatie",
-      "beschrijving": "We kijken samen welke berichten of formulieren de meeste tijd kosten."
-    },
-    {
-      "titel": "2. Inrichting op maat",
-      "beschrijving": "Wij bouwen de AI-workflow in jouw eigen omgeving en stijl."
-    },
-    {
-      "titel": "3. Jij controleert en verstuurt",
-      "beschrijving": "De concepten staan klaar; jij houdt altijd de regie en wij onderhouden het systeem maandelijks."
-    }
-  ],
-  "diensten_titel": "Wat je kunt afnemen",
+  "siteName": "BBsS · BenBuilds Solutions",
+  "kicker": "Slim werken met AI",
+  "cta": "Plan een werksessie",
+  "bookingUrl": "",
+  "kor": "Geen btw (kleineondernemersregeling).",
+  "footer": "© 2026 BBsS · BenBuilds Solutions",
+  "heroTitle": "Wij richten AI voor je in op je eigen mail of formulier, en houden het elke maand bij.",
+  "oneLiner": "Van binnenkomende offerteaanvraag naar een gecontroleerd conceptantwoord. Wij richten één werkwijze in op je eigen mail of formulier, met je eigen sjablonen. Jij controleert en verstuurt. Wij houden het daarna bij, en je kunt maandelijks opzeggen.",
+  "audience": "Voor zzp’ers en kleine bedrijven (tot ongeveer 10 mensen) in Nederland en Vlaanderen. Extra aandacht voor bouw, installatie en hoveniers.",
+  "planLead": "Werk 2 uur online, 1-op-1, aan je eigen offertes. Je ziet hoe het offertehulpje werkt en of het bij je past. Neem je daarna het pakket, dan gaat de €149 van de inrichting af (binnen 30 dagen).",
+  "privacy": "Wij gebruiken alleen de gegevens die nodig zijn om de werkwijze in te richten en bij te houden. Jij blijft verantwoordelijk voor de klantdata in je eigen mail of formulier. Er gaat niets weg zonder jouw akkoord.",
   "services": [
     {
-      "titel": "AI E-mailassistent",
-      "beschrijving": "Automatische conceptantwoorden in jouw eigen schrijfstijl."
+      "title": "AI-werksessie",
+      "price": "€149",
+      "unit": "eenmalig",
+      "featured": false,
+      "text": "Werk 2 uur online, 1-op-1, aan je eigen offertes. Je ziet hoe het offertehulpje werkt en of het bij je past. Neem je daarna het pakket, dan gaat de €149 van de inrichting af (binnen 30 dagen).",
+      "info": null
     },
     {
-      "titel": "Formulier- & Offerteflows",
-      "beschrijving": "Aanvragen direct samenvatten en klaarzetten als conceptofferte."
+      "title": "Inrichten",
+      "price": "€495",
+      "unit": "eenmalig",
+      "featured": true,
+      "text": "Wij zetten het offertehulpje op je eigen mail of formulier: een aanvraag wordt samengevat, ontbrekende informatie wordt gemarkeerd en er komt een conceptantwoord klaar. Jij controleert en verstuurt zelf. Je krijgt uitleg in gewone taal, een spiekbriefje, en een terugblik na 2 weken. Je betaalt je eigen AI-abonnement. Een extra hulpje is een nieuwe inrichting, geen onderdeel van deze €495.",
+      "info": 0
+    },
+    {
+      "title": "Bijhouden",
+      "price": "€79",
+      "unit": "per maand",
+      "featured": false,
+      "text": "Wij kijken maandelijks of alles nog werkt. Als een tool verandert, valt het bijwerken onder de 1 kleine aanpassing (tot 30 minuten); wat daarboven valt, is meerwerk. We reageren op werkdagen, zonder vaste termijn. Je kunt maandelijks opzeggen.",
+      "info": 3
+    },
+    {
+      "title": "Bijhouden Plus",
+      "price": "€129",
+      "unit": "per maand",
+      "featured": false,
+      "text": "Hetzelfde als Bijhouden, maar met aanpassingen tot 60 minuten per maand in plaats van 30, inclusief het bijwerken als een tool verandert. Wat daarboven valt, is meerwerk. We reageren op werkdagen, zonder vaste termijn. Je kunt maandelijks opzeggen. Een nieuw hulpje is een nieuwe inrichting, geen maandtaak.",
+      "info": 3
+    },
+    {
+      "title": "Meerwerk",
+      "price": "€60",
+      "unit": "per uur",
+      "featured": false,
+      "text": "Voor werk dat buiten de inrichting of het bijhouden valt. Je krijgt altijd eerst een prijsopgave.",
+      "info": null
     }
   ],
-  "plan_titel": "Klaar om te starten?",
-  "planLead": "Plan een korte kennismaking van 20 minuten en ontdek wat we direct voor je kunnen automatiseren.",
-  "cta": "Plan een kennismaking",
-  "cta_link": "#contact",
-  "faq_titel": "Veelgestelde vragen",
-  "faqs": [
+  "steps": [
+    "Een offerteaanvraag komt binnen op je mail of formulier.",
+    "De aanvraag wordt samengevat.",
+    "Ontbrekende informatie wordt gemarkeerd.",
+    "Er komt een conceptantwoord klaar.",
+    "Jij controleert en verstuurt."
+  ],
+  "extras": [
+    "Ook mogelijk, los van dit aanbod: een website op maat, of een goedkope doe-het-zelf-site via BenBuilds App."
+  ],
+  "disclaimer": "Er gaat niets weg zonder jouw akkoord. We beloven geen vaste tijd- of omzetwinst; resultaten verschillen per bedrijf. Je AI-abonnement sluit je zelf af en betaal je zelf.",
+  "faq": [
     {
-      "vraag": "Worden e-mails automatisch zonder mijn toestemming verstuurd?",
-      "antwoord": "Nee, nooit. AI zet het concept voor je klaar; jij leest het na en klikt zelf op verzenden."
+      "q": "Wat is een AI-hulpje?",
+      "a": "Een AI-hulpje is een vaste werkwijze die wij voor je inrichten op je eigen mail of formulier. Bij het offertehulpje wordt een binnenkomende offerteaanvraag samengevat, wordt ontbrekende informatie gemarkeerd en komt er een conceptantwoord klaar. Jij controleert en verstuurt zelf.",
+      "popup": "Een vaste werkwijze op je eigen mail of formulier. Bij het offertehulpje: samenvatten, ontbrekende informatie markeren, conceptantwoord klaarzetten. Jij controleert en verstuurt."
     },
     {
-      "vraag": "Moet ik overstappen naar nieuwe software?",
-      "antwoord": "Nee, we sluiten zoveel mogelijk aan op je bestaande mail- en formulieromgeving."
+      "q": "Waarom op je eigen mail of formulier?",
+      "a": "Het hulpje werkt op de mail of het formulier dat je al gebruikt. Jij blijft eigenaar van je gegevens en je berichten. Wij richten de werkwijze in en houden die bij. Er gaat niets weg zonder jouw akkoord.",
+      "popup": "We werken op de mail of het formulier die je al hebt. Jij blijft eigenaar van je gegevens en berichten. Er gaat niets weg zonder jouw akkoord."
+    },
+    {
+      "q": "Wat kost je eigen AI-abonnement?",
+      "a": "Het AI-abonnement sluit je zelf af en betaal je zelf, naast onze inrichting en het bijhouden. Wat dat kost, hangt af van de tool die je kiest. Dat bedrag zit niet in onze prijs, en wij noemen hier geen vast bedrag voor dat abonnement.",
+      "popup": "Dat abonnement sluit je zelf af en betaal je zelf. De kosten hangen af van de tool die je kiest en zitten niet in onze prijs."
+    },
+    {
+      "q": "Wat valt onder “1 kleine aanpassing”?",
+      "a": "Bij Bijhouden (€79 per maand) zit één kleine aanpassing per maand, tot 30 minuten. Dat kan een zin in je sjabloon zijn, of het bijwerken als een tool verandert. Wat langer duurt, is meerwerk; daarvoor krijg je eerst een prijsopgave. Bij Plus is die ruimte 60 minuten per maand. Een extra hulpje is een nieuwe inrichting, geen maandtaak.",
+      "popup": "Eén aanpassing per maand, tot 30 minuten (bij Plus 60), bijvoorbeeld een zin in je sjabloon of het bijwerken als een tool verandert. Wat langer duurt, of een extra hulpje, valt daar niet onder."
+    },
+    {
+      "q": "Privacy en AVG",
+      "a": "Wij gebruiken alleen de gegevens die nodig zijn om de werkwijze in te richten en bij te houden. Jij blijft verantwoordelijk voor de klantdata in je eigen mail of formulier. Er gaat niets weg zonder jouw akkoord. Onze privacyverklaring staat op deze pagina.",
+      "popup": "We gebruiken alleen wat nodig is om het hulpje in te richten en bij te houden. Jij blijft verantwoordelijk voor je eigen klantdata. Er gaat niets weg zonder jouw akkoord."
+    },
+    {
+      "q": "Wat vraagt de EU-AI-verordening?",
+      "a": "De EU-AI-verordening kan van jouw bedrijf een inspanningsplicht vragen, bijvoorbeeld dat je weet waar je AI gebruikt en daar zorgvuldig mee omgaat. Wij leggen de werkwijze uit in gewone taal en geven een spiekbriefje. Wij beloven geen verplicht certificaat en zeggen niet dat je daarmee aan de wet voldoet. Of en hoe de regels voor jouw situatie gelden, beoordeel je zelf of met een adviseur.",
+      "popup": "De verordening kan een inspanningsplicht vragen: weten waar je AI gebruikt en daar zorgvuldig mee omgaat. Wij leggen de werkwijze uit. Wij beloven geen verplicht certificaat en zeggen niet dat je aan de wet voldoet."
     }
   ]
 }
