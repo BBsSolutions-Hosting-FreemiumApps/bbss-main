@@ -103,8 +103,8 @@
       "titleId": "",
       "image": "/bbss-main/assets/images/6032783056663418314_121.jpg",
       "imageAlt": "AI-hulpje illustratie",
-      "imageAlign": "left",
-      "imageSize": "normal",
+      "imageAlign": "full",
+      "imageSize": "large",
       "imageCaption": "Dit is een voorbeeld van een afbeelding met onderschrift",
       "text": "Hier zie je hoe een afbeelding naast tekst kan staan. Je kunt de uitlijning kiezen: links, rechts, gecentreerd of volledige breedte. Ook kun je een onderschrift toevoegen onder de afbeelding."
     }
