@@ -348,6 +348,18 @@
     .img-with-text.left img { order: -1; }
     .img-with-text.right img { order: 1; }
     
+    /* Full width afbeelding container */
+    .img-full-container {
+      display: block;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    .img-full-container img {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 8px;
+    }
+    
     /* Responsive aanpassingen voor afbeeldingen naast tekst */
     @media (max-width: 699px) {
       .img-with-text {
@@ -696,7 +708,14 @@
             wrap.append(contentEl);
           } else if (section.type === 'image_text') {
             const container = document.createElement('div');
-            container.className = `img-with-text ${section.imageAlign || 'left'}`;
+            const align = section.imageAlign || 'left';
+            
+            // For full width, use a different container
+            if (align === 'full') {
+              container.className = 'img-full-container';
+            } else {
+              container.className = `img-with-text ${align}`;
+            }
             
             // Add image
             if (section.image) {
@@ -706,19 +725,34 @@
               if (section.imageSize) {
                 img.classList.add(`img-size-${section.imageSize}`);
               }
-              if (section.imageAlign) {
-                img.classList.add(`img-${section.imageAlign}`);
+              if (align) {
+                img.classList.add(`img-${align}`);
               } else {
                 img.classList.add('img-center');
               }
               container.append(img);
+              
+              // Add caption if present
+              if (section.imageCaption) {
+                const caption = document.createElement('p');
+                caption.className = 'caption';
+                caption.textContent = section.imageCaption;
+                container.append(caption);
+              }
             }
             
-            // Add text content
-            const textContent = document.createElement('div');
-            textContent.className = 'text-content md-content';
-            textContent.innerHTML = parseMd(section.text || '');
-            container.append(textContent);
+            // Add text content (not for full width)
+            if (align !== 'full' && section.text) {
+              const textContent = document.createElement('div');
+              textContent.className = 'text-content md-content';
+              textContent.innerHTML = parseMd(section.text || '');
+              container.append(textContent);
+            } else if (align === 'full' && section.text) {
+              const textContent = document.createElement('div');
+              textContent.className = 'md-content';
+              textContent.innerHTML = parseMd(section.text || '');
+              wrap.append(textContent);
+            }
             
             wrap.append(container);
           } else if (section.type === 'hero') {
@@ -754,6 +788,14 @@
                 img.classList.add(`img-size-${section.imageSize}`);
               }
               heroCard.append(img);
+              
+              // Add caption if present
+              if (section.imageCaption) {
+                const caption = document.createElement('p');
+                caption.className = 'caption';
+                caption.textContent = section.imageCaption;
+                heroCard.append(caption);
+              }
             }
             
             wrap.append(heroCard);
@@ -794,6 +836,14 @@
                   img.classList.add(`img-size-${card.imageSize}`);
                 }
                 cardEl.append(img);
+                
+                // Add caption if present
+                if (card.imageCaption) {
+                  const caption = document.createElement('p');
+                  caption.className = 'caption';
+                  caption.textContent = card.imageCaption;
+                  cardEl.append(caption);
+                }
               }
               
               cardsContainer.append(cardEl);

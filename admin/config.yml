@@ -83,8 +83,9 @@ collections:
                   - { label: "Titel ID", name: "titleId", widget: "string", required: false }
                   - { label: "Afbeelding", name: "image", widget: "image", required: false }
                   - { label: "Afbeelding alt-tekst", name: "imageAlt", widget: "string", required: false }
-                  - { label: "Afbeeldingsuitlijning", name: "imageAlign", widget: "select", options: ["left", "right", "center"], default: "left" }
+                  - { label: "Afbeeldingsuitlijning", name: "imageAlign", widget: "select", options: ["left", "right", "center", "full"], default: "left" }
                   - { label: "Afbeeldingsgrootte", name: "imageSize", widget: "select", options: ["small", "normal", "large"], default: "normal", required: false }
+                  - { label: "Onderschrift (caption)", name: "imageCaption", widget: "string", required: false }
                   - { label: "Tekst (markdown)", name: "text", widget: "markdown" }
                   - { label: "Type", name: "type", widget: "hidden", default: "image_text" }
 
@@ -99,6 +100,7 @@ collections:
                   - { label: "Afbeelding", name: "image", widget: "image", required: false }
                   - { label: "Afbeelding alt-tekst", name: "imageAlt", widget: "string", required: false }
                   - { label: "Afbeeldingsgrootte", name: "imageSize", widget: "select", options: ["small", "normal", "large"], default: "normal", required: false }
+                  - { label: "Onderschrift (caption)", name: "imageCaption", widget: "string", required: false }
                   - { label: "Type", name: "type", widget: "hidden", default: "hero" }
 
               - label: "Kaartjes (bijv. diensten)"
@@ -120,4 +122,5 @@ collections:
                       - { label: "Afbeelding", name: "image", widget: "image", required: false }
                       - { label: "Afbeelding alt-tekst", name: "imageAlt", widget: "string", required: false }
                       - { label: "Afbeeldingsgrootte", name: "imageSize", widget: "select", options: ["small", "normal", "large"], default: "normal", required: false }
+                      - { label: "Onderschrift (caption)", name: "imageCaption", widget: "string", required: false }
                   - { label: "Type", name: "type", widget: "hidden", default: "cards" }

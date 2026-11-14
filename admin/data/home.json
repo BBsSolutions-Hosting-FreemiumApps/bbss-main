@@ -2,7 +2,7 @@
   "siteName": "BBsS · BenBuilds Solutions",
   "kicker": "Slim werken met Ai's",
   "heroTitle": "Wij richten AIi's EY voor je in op je eigen mail of formulier, en houden het elke maand bij.",
-  "oneLiner": "Van binnenkomende offerteaanvraag naar een gecontroleerd conceptantwoord. Wij richten één werkwijze in op je eigen mail of formulier, met je eigen sjablonen. Jij controleert en verstuurt. Wij houden het daarna bij, en je kunt maandelijks opzeggen.![](/bbss-main/assets/images/6032783056663418314_121.jpg)",
+  "oneLiner": "Van binnenkomende offerteaanvraag naar een gecontroleerd conceptantwoord. Wij richten één werkwijze in op je eigen mail of formulier, met je eigen sjablonen. Jij controleert en verstuurt. Wij houden het daarna bij, en je kunt maandelijks opzeggen.",
   "cta": "Plan een werksessie",
   "bookingUrl": "",
   "audience": "Voor zzp'ers en kleine bedrijven (tot ongeveer 10 mensen) in Nederland en Vlaanderen. Extra aandacht voor bouw, installatie en hoveniers.",
@@ -95,5 +95,17 @@
   "disclaimer": "Er gaat niets weg zonder jouw akkoord. We beloven geen vaste tijd- of omzetwinst; resultaten verschillen per bedrijf. Je AI-abonnement sluit je zelf af en betaal je zelf.",
   "privacy": "Wij gebruiken alleen de gegevens die nodig zijn om de werkwijze in te richten en bij te houden. Jij blijft verantwoordelijk voor de klantdata in je eigen mail of formulier. Er gaat niets weg zonder jouw akkoord.",
   "footer": "© 2026 BBsS · BenBuilds Solutions",
-  "customSections": []
+  "customSections": [
+    {
+      "type": "image_text",
+      "sectionId": "voorbeeld-blok",
+      "title": "Voorbeeld: Afbeelding met tekst",
+      "image": "/bbss-main/assets/images/6032783056663418314_121.jpg",
+      "imageAlt": "AI-hulpje illustratie",
+      "imageAlign": "left",
+      "imageSize": "normal",
+      "imageCaption": "Dit is een voorbeeld van een afbeelding met onderschrift",
+      "text": "Hier zie je hoe een afbeelding naast tekst kan staan. Je kunt de uitlijning kiezen: links, rechts, gecentreerd of volledige breedte. Ook kun je een onderschrift toevoegen onder de afbeelding."
+    }
+  ]
 }
