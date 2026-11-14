@@ -15,39 +15,46 @@ collections:
         label: "Startpagina"
         file: "admin/data/home.json"
         fields:
-          - { label: "Hoofdtitel", name: "titel", widget: "string" }
-          - { label: "Subtitel", name: "subtitel", widget: "text" }
-          - { label: "Hoofdknop tekst", name: "knop_tekst", widget: "string" }
-          - { label: "Hero afbeelding", name: "afbeelding", widget: "image", required: false }
+          - { label: "Bedrijfsnaam (logo)", name: "siteName", widget: "string" }
+          - { label: "Kicker (boven hoofdtitel)", name: "kicker", widget: "string" }
+          - { label: "Hoofdtitel", name: "heroTitle", widget: "text" }
+          - { label: "Introductietekst (One-liner)", name: "oneLiner", widget: "text" }
+          - { label: "Knoptekst (Plan werksessie)", name: "cta", widget: "string" }
+          - { label: "Boekingslink (URL, leeg = #plan)", name: "bookingUrl", widget: "string", required: false }
+          - { label: "Doelgroep (Voor wie)", name: "audience", widget: "text" }
+          - { label: "Btw / KOR melding", name: "kor", widget: "string" }
 
-          - { label: "Sectie: Doelgroep titel", name: "doelgroep_titel", widget: "string" }
-          - { label: "Sectie: Doelgroep tekst", name: "audience", widget: "text" }
-
-          - { label: "Sectie: Werkwijze titel", name: "werkwijze_titel", widget: "string" }
           - label: "Stappen (Zo werkt het)"
             name: "steps"
             widget: "list"
-            fields:
-              - { label: "Stap titel", name: "titel", widget: "string" }
-              - { label: "Beschrijving", name: "beschrijving", widget: "text" }
+            field: { label: "Stap", name: "step", widget: "string" }
 
-          - { label: "Sectie: Diensten titel", name: "diensten_titel", widget: "string" }
-          - label: "Diensten"
+          - label: "Diensten & Prijzen"
             name: "services"
             widget: "list"
             fields:
-              - { label: "Dienst naam", name: "titel", widget: "string" }
-              - { label: "Beschrijving", name: "beschrijving", widget: "text" }
+              - { label: "Titel", name: "title", widget: "string" }
+              - { label: "Prijs", name: "price", widget: "string" }
+              - { label: "Eenheid (bijv. eenmalig / per maand)", name: "unit", widget: "string" }
+              - { label: "Uitgelicht kader", name: "featured", widget: "boolean", default: false }
+              - { label: "Beschrijving", name: "text", widget: "text" }
+              - { label: "FAQ-nummer voor 'Korte uitleg' (0-based, optioneel)", name: "info", widget: "number", required: false }
 
-          - { label: "Sectie: Plan / CTA titel", name: "plan_titel", widget: "string" }
-          - { label: "Sectie: Plan / CTA tekst", name: "planLead", widget: "text" }
-          - { label: "Plan knoptekst", name: "cta", widget: "string" }
-          - { label: "Plan knoplink", name: "cta_link", widget: "string" }
+          - { label: "Plan sectie tekst", name: "planLead", widget: "text" }
 
-          - { label: "Sectie: FAQ titel", name: "faq_titel", widget: "string" }
-          - label: "Veelgestelde vragen"
-            name: "faqs"
+          - label: "Veelgestelde vragen (FAQ)"
+            name: "faq"
             widget: "list"
             fields:
-              - { label: "Vraag", name: "vraag", widget: "string" }
-              - { label: "Antwoord", name: "antwoord", widget: "text" }
+              - { label: "Vraag", name: "q", widget: "string" }
+              - { label: "Volledig antwoord", name: "a", widget: "text" }
+              - { label: "Korte uitleg (pop-up bij prijs)", name: "popup", widget: "text" }
+
+          - label: "Ook mogelijk (Extras)"
+            name: "extras"
+            widget: "list"
+            field: { label: "Extra regel", name: "extra", widget: "text" }
+
+          - { label: "Disclaimer", name: "disclaimer", widget: "text" }
+          - { label: "Privacyverklaring", name: "privacy", widget: "text" }
+          - { label: "Footer tekst", name: "footer", widget: "string" }
