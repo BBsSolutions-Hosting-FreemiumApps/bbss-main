@@ -424,8 +424,8 @@
   </noscript>
 
   <script>
-    /* ===== DATA: hier pas je teksten, prijzen en links aan ===== */
-    const DATA = {
+    /* ===== FALLBACK DATA (wordt overschreven door admin/data/home.json) ===== */
+    let DATA = {
       siteName: "BBsS · BenBuilds Solutions",
       kicker: "Slim werken met AI",
       cta: "Plan een werksessie",
@@ -437,97 +437,17 @@
       audience: "Voor zzp’ers en kleine bedrijven (tot ongeveer 10 mensen) in Nederland en Vlaanderen. Extra aandacht voor bouw, installatie en hoveniers.",
       planLead: "Werk 2 uur online, 1-op-1, aan je eigen offertes. Je ziet hoe het offertehulpje werkt en of het bij je past. Neem je daarna het pakket, dan gaat de €149 van de inrichting af (binnen 30 dagen).",
       privacy: "Wij gebruiken alleen de gegevens die nodig zijn om de werkwijze in te richten en bij te houden. Jij blijft verantwoordelijk voor de klantdata in je eigen mail of formulier. Er gaat niets weg zonder jouw akkoord.",
-      services: [
-        {
-          title: "AI-werksessie",
-          price: "€149",
-          unit: "eenmalig",
-          featured: false,
-          text: "Werk 2 uur online, 1-op-1, aan je eigen offertes. Je ziet hoe het offertehulpje werkt en of het bij je past. Neem je daarna het pakket, dan gaat de €149 van de inrichting af (binnen 30 dagen).",
-          info: null
-        },
-        {
-          title: "Inrichten",
-          price: "€495",
-          unit: "eenmalig",
-          featured: true,
-          text: "Wij zetten het offertehulpje op je eigen mail of formulier: een aanvraag wordt samengevat, ontbrekende informatie wordt gemarkeerd en er komt een conceptantwoord klaar. Jij controleert en verstuurt zelf. Je krijgt uitleg in gewone taal, een spiekbriefje, en een terugblik na 2 weken. Je betaalt je eigen AI-abonnement. Een extra hulpje is een nieuwe inrichting, geen onderdeel van deze €495.",
-          info: 0
-        },
-        {
-          title: "Bijhouden",
-          price: "€79",
-          unit: "per maand",
-          featured: false,
-          text: "Wij kijken maandelijks of alles nog werkt. Als een tool verandert, valt het bijwerken onder de 1 kleine aanpassing (tot 30 minuten); wat daarboven valt, is meerwerk. We reageren op werkdagen, zonder vaste termijn. Je kunt maandelijks opzeggen.",
-          info: 3
-        },
-        {
-          title: "Bijhouden Plus",
-          price: "€129",
-          unit: "per maand",
-          featured: false,
-          text: "Hetzelfde als Bijhouden, maar met aanpassingen tot 60 minuten per maand in plaats van 30, inclusief het bijwerken als een tool verandert. Wat daarboven valt, is meerwerk. We reageren op werkdagen, zonder vaste termijn. Je kunt maandelijks opzeggen. Een nieuw hulpje is een nieuwe inrichting, geen maandtaak.",
-          info: 3
-        },
-        {
-          title: "Meerwerk",
-          price: "€60",
-          unit: "per uur",
-          featured: false,
-          text: "Voor werk dat buiten de inrichting of het bijhouden valt. Je krijgt altijd eerst een prijsopgave.",
-          info: null
-        }
-      ],
-      steps: [
-        "Een offerteaanvraag komt binnen op je mail of formulier.",
-        "De aanvraag wordt samengevat.",
-        "Ontbrekende informatie wordt gemarkeerd.",
-        "Er komt een conceptantwoord klaar.",
-        "Jij controleert en verstuurt."
-      ],
-      extras: [
-        "Ook mogelijk, los van dit aanbod: een website op maat, of een goedkope doe-het-zelf-site via BenBuilds App."
-      ],
+      services: [],
+      steps: [],
+      extras: [],
       disclaimer: "Er gaat niets weg zonder jouw akkoord. We beloven geen vaste tijd- of omzetwinst; resultaten verschillen per bedrijf. Je AI-abonnement sluit je zelf af en betaal je zelf.",
-      faq: [
-        {
-          q: "Wat is een AI-hulpje?",
-          a: "Een AI-hulpje is een vaste werkwijze die wij voor je inrichten op je eigen mail of formulier. Bij het offertehulpje wordt een binnenkomende offerteaanvraag samengevat, wordt ontbrekende informatie gemarkeerd en komt er een conceptantwoord klaar. Jij controleert en verstuurt zelf.",
-          popup: "Een vaste werkwijze op je eigen mail of formulier. Bij het offertehulpje: samenvatten, ontbrekende informatie markeren, conceptantwoord klaarzetten. Jij controleert en verstuurt."
-        },
-        {
-          q: "Waarom op je eigen mail of formulier?",
-          a: "Het hulpje werkt op de mail of het formulier dat je al gebruikt. Jij blijft eigenaar van je gegevens en je berichten. Wij richten de werkwijze in en houden die bij. Er gaat niets weg zonder jouw akkoord.",
-          popup: "We werken op de mail of het formulier die je al hebt. Jij blijft eigenaar van je gegevens en berichten. Er gaat niets weg zonder jouw akkoord."
-        },
-        {
-          q: "Wat kost je eigen AI-abonnement?",
-          a: "Het AI-abonnement sluit je zelf af en betaal je zelf, naast onze inrichting en het bijhouden. Wat dat kost, hangt af van de tool die je kiest. Dat bedrag zit niet in onze prijs, en wij noemen hier geen vast bedrag voor dat abonnement.",
-          popup: "Dat abonnement sluit je zelf af en betaal je zelf. De kosten hangen af van de tool die je kiest en zitten niet in onze prijs."
-        },
-        {
-          q: "Wat valt onder “1 kleine aanpassing”?",
-          a: "Bij Bijhouden (€79 per maand) zit één kleine aanpassing per maand, tot 30 minuten. Dat kan een zin in je sjabloon zijn, of het bijwerken als een tool verandert. Wat langer duurt, is meerwerk; daarvoor krijg je eerst een prijsopgave. Bij Plus is die ruimte 60 minuten per maand. Een extra hulpje is een nieuwe inrichting, geen maandtaak.",
-          popup: "Eén aanpassing per maand, tot 30 minuten (bij Plus 60), bijvoorbeeld een zin in je sjabloon of het bijwerken als een tool verandert. Wat langer duurt, of een extra hulpje, valt daar niet onder."
-        },
-        {
-          q: "Privacy en AVG",
-          a: "Wij gebruiken alleen de gegevens die nodig zijn om de werkwijze in te richten en bij te houden. Jij blijft verantwoordelijk voor de klantdata in je eigen mail of formulier. Er gaat niets weg zonder jouw akkoord. Onze privacyverklaring staat op deze pagina.",
-          popup: "We gebruiken alleen wat nodig is om het hulpje in te richten en bij te houden. Jij blijft verantwoordelijk voor je eigen klantdata. Er gaat niets weg zonder jouw akkoord."
-        },
-        {
-          q: "Wat vraagt de EU-AI-verordening?",
-          a: "De EU-AI-verordening kan van jouw bedrijf een inspanningsplicht vragen, bijvoorbeeld dat je weet waar je AI gebruikt en daar zorgvuldig mee omgaat. Wij leggen de werkwijze uit in gewone taal en geven een spiekbriefje. Wij beloven geen verplicht certificaat en zeggen niet dat je daarmee aan de wet voldoet. Of en hoe de regels voor jouw situatie gelden, beoordeel je zelf of met een adviseur.",
-          popup: "De verordening kan een inspanningsplicht vragen: weten waar je AI gebruikt en daar zorgvuldig mee omgaan. Wij leggen de werkwijze uit. Wij beloven geen verplicht certificaat en zeggen niet dat je aan de wet voldoet."
-        }
-      ]
+      faq: []
     };
 
     const $ = (sel, root = document) => root.querySelector(sel);
 
     function setText(sel, value) {
-      document.querySelectorAll(sel).forEach((el) => { el.textContent = value; });
+      document.querySelectorAll(sel).forEach((el) => { el.textContent = value ?? ""; });
     }
 
     function bookingHref() {
@@ -560,7 +480,7 @@
 
       const steps = $("#steps");
       steps.replaceChildren();
-      DATA.steps.forEach((label, i) => {
+      (DATA.steps || []).forEach((label, i) => {
         const article = document.createElement("article");
         article.className = "step";
         article.innerHTML = `<span class="step-nr">${i + 1}</span><p></p>`;
@@ -570,7 +490,7 @@
 
       const services = $("#services");
       services.replaceChildren();
-      DATA.services.forEach((item) => {
+      (DATA.services || []).forEach((item) => {
         const card = document.createElement("article");
         card.className = "card" + (item.featured ? " featured" : "");
         const h = document.createElement("h3");
@@ -581,7 +501,7 @@
         const text = document.createElement("p");
         text.textContent = item.text;
         card.append(h, price, text);
-        if (item.info != null && DATA.faq[item.info]) {
+        if (item.info != null && DATA.faq && DATA.faq[item.info]) {
           const info = document.createElement("button");
           info.type = "button";
           info.className = "info-btn";
@@ -597,7 +517,7 @@
 
       const extras = $("#extras-list");
       extras.replaceChildren();
-      DATA.extras.forEach((label) => {
+      (DATA.extras || []).forEach((label) => {
         const p = document.createElement("p");
         p.className = "extra";
         p.textContent = label;
@@ -606,7 +526,7 @@
 
       const faqList = $("#faq-list");
       faqList.replaceChildren();
-      DATA.faq.forEach((item) => {
+      (DATA.faq || []).forEach((item) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "faq-btn";
@@ -625,7 +545,20 @@
       if (event.target === dialog) dialog.close();
     });
 
-    render();
+    async function init() {
+      try {
+        const res = await fetch(`admin/data/home.json?v=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          DATA = { ...DATA, ...json };
+        }
+      } catch (e) {
+        console.warn("Kon admin/data/home.json niet laden, fallback actief:", e);
+      }
+      render();
+    }
+
+    init();
   </script>
 </body>
 </html>
