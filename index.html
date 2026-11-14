@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Wij richten AI voor je in op je eigen mail of formulier, en houden het elke maand bij. Jij controleert en verstuurt zelf.">
   <title>Slim werken met AI | BBsS · BenBuilds Solutions</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
       --paars: #5F2EAA;
@@ -141,10 +142,8 @@
     h1 { margin: 0 0 1rem; font-size: clamp(1.7rem, 5vw, 2.55rem); }
     h2 { margin: 0 0 1rem; font-size: clamp(1.35rem, 3vw, 1.75rem); }
     h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
-    .lede, .one-liner { margin: 0 0 1.25rem; color: var(--staal); max-width: 42rem; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
     section.block { padding: 0.5rem 0 2.75rem; }
-    .muted { color: var(--staal); }
     .audience {
       background: var(--kaart);
       border: 1px solid var(--lijn);
@@ -200,7 +199,6 @@
     }
     .price span { font-size: 0.95rem; font-weight: 600; color: var(--staal); }
     .kor { margin: 0 0 0.7rem; font-size: 0.88rem; color: var(--staal); }
-    .card p { margin: 0; color: var(--staal); }
     .info-btn {
       margin-top: 0.55rem;
       align-self: start;
@@ -237,20 +235,21 @@
     .extra {
       padding: 0.85rem 1rem;
       border-left: 3px solid var(--aluminium);
-      color: var(--staal);
-      font-size: 0.98rem;
-      margin: 0;
+      background: var(--kaart);
     }
-    .disclaimer, .privacy {
-      font-size: 0.95rem;
-      color: var(--staal);
+    .disclaimer {
+      background: var(--kaart);
+      border: 1px solid var(--lijn);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+    }
+    .privacy {
       background: var(--kaart);
       border: 1px solid var(--lijn);
       border-radius: var(--radius);
       padding: 1rem 1.15rem;
     }
     .privacy h2 { margin-bottom: 0.55rem; }
-    .privacy p { margin: 0; }
     footer.site {
       border-top: 1px solid var(--lijn);
       padding: 1.4rem 0 2.2rem;
@@ -273,7 +272,6 @@
     }
     dialog::backdrop { background: color-mix(in srgb, var(--paars-diep) 45%, black 20%); }
     dialog h2 { font-size: 1.2rem; }
-    dialog p { margin: 0 0 1rem; color: var(--staal); }
     .dialog-close {
       position: absolute;
       top: 0.7rem;
@@ -286,6 +284,19 @@
       cursor: pointer;
       color: var(--staal);
     }
+
+    .md-content { color: var(--staal); }
+    .md-content p { margin: 0 0 1rem; }
+    .md-content p:last-child { margin-bottom: 0; }
+    .md-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+    .one-liner { max-width: 42rem; margin-bottom: 1.25rem; }
+    .lede { max-width: 42rem; margin-bottom: 1.25rem; }
+
     @media (min-width: 700px) {
       nav.primary { display: flex; }
       .hero { padding-top: 3.2rem; }
@@ -300,7 +311,6 @@
   </style>
 </head>
 <body>
-  <!-- ===== SECTIE: HEADER ===== -->
   <header class="site">
     <div class="wrap header-inner">
       <a class="logo" href="#top">
@@ -317,13 +327,12 @@
   </header>
 
   <main id="top">
-    <!-- ===== SECTIE: HERO ===== -->
     <section class="hero">
       <div class="wrap">
         <div class="hero-card">
           <p class="kicker" data-bind="kicker"></p>
           <h1 data-bind="heroTitle"></h1>
-          <p class="one-liner" data-bind="oneLiner"></p>
+          <div class="one-liner md-content" data-bind="oneLiner"></div>
           <div class="hero-actions">
             <a class="btn js-booking" href="#plan" data-bind="cta"></a>
             <a class="btn btn-ghost" href="#diensten">Bekijk de prijzen</a>
@@ -332,17 +341,15 @@
       </div>
     </section>
 
-    <!-- ===== SECTIE: DOELGROEP ===== -->
     <section class="block" id="voor-wie" aria-labelledby="voor-wie-titel">
       <div class="wrap">
         <div class="audience">
           <h2 id="voor-wie-titel">Voor wie</h2>
-          <p class="muted" data-bind="audience"></p>
+          <div class="md-content" data-bind="audience"></div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTIE: ZO WERKT HET ===== -->
     <section class="block" id="werkwijze" aria-labelledby="werkwijze-titel">
       <div class="wrap">
         <h2 id="werkwijze-titel">Zo werkt het</h2>
@@ -350,7 +357,6 @@
       </div>
     </section>
 
-    <!-- ===== SECTIE: DIENSTEN ===== -->
     <section class="block" id="diensten" aria-labelledby="diensten-titel">
       <div class="wrap">
         <h2 id="diensten-titel">Wat je kunt afnemen</h2>
@@ -359,18 +365,16 @@
       </div>
     </section>
 
-    <!-- ===== SECTIE: PLAN ===== -->
     <section class="block" id="plan" aria-labelledby="plan-titel">
       <div class="wrap">
         <div class="hero-card">
           <h2 id="plan-titel" data-bind="cta"></h2>
-          <p class="lede" data-bind="planLead"></p>
+          <div class="lede md-content" data-bind="planLead"></div>
           <a class="btn js-booking" href="#plan" data-bind="cta"></a>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTIE: FAQ ===== -->
     <section class="block" id="faq" aria-labelledby="faq-titel">
       <div class="wrap">
         <h2 id="faq-titel">Veelgestelde vragen</h2>
@@ -378,7 +382,6 @@
       </div>
     </section>
 
-    <!-- ===== SECTIE: EXTRAS ===== -->
     <section class="block" id="extras" aria-labelledby="extras-titel">
       <div class="wrap">
         <h2 id="extras-titel">Ook mogelijk</h2>
@@ -386,25 +389,22 @@
       </div>
     </section>
 
-    <!-- ===== SECTIE: DISCLAIMER ===== -->
     <section class="block" id="disclaimer">
       <div class="wrap">
-        <p class="disclaimer" data-bind="disclaimer"></p>
+        <div class="disclaimer md-content" data-bind="disclaimer"></div>
       </div>
     </section>
 
-    <!-- ===== SECTIE: PRIVACY ===== -->
     <section class="block" id="privacy" aria-labelledby="privacy-titel">
       <div class="wrap">
         <div class="privacy">
           <h2 id="privacy-titel">Privacyverklaring</h2>
-          <p data-bind="privacy"></p>
+          <div class="md-content" data-bind="privacy"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ===== SECTIE: FOOTER ===== -->
   <footer class="site">
     <div class="wrap">
       <span data-bind="footer"></span>
@@ -415,7 +415,7 @@
   <dialog id="faq-dialog" aria-labelledby="faq-dialog-title">
     <button class="dialog-close" type="button" data-close aria-label="Sluiten">&times;</button>
     <h2 id="faq-dialog-title"></h2>
-    <p id="faq-dialog-body"></p>
+    <div id="faq-dialog-body" class="md-content" style="margin-bottom: 1.5rem;"></div>
     <button class="btn btn-sm" type="button" data-close>Sluiten</button>
   </dialog>
 
@@ -424,7 +424,6 @@
   </noscript>
 
   <script>
-    /* ===== FALLBACK DATA (wordt overschreven door admin/data/home.json) ===== */
     let DATA = {
       siteName: "BBsS · BenBuilds Solutions",
       kicker: "Slim werken met AI",
@@ -446,8 +445,19 @@
 
     const $ = (sel, root = document) => root.querySelector(sel);
 
+    function parseMd(value) {
+      if (!value) return "";
+      return typeof marked !== "undefined" ? marked.parse(value) : value;
+    }
+
     function setText(sel, value) {
       document.querySelectorAll(sel).forEach((el) => { el.textContent = value ?? ""; });
+    }
+
+    function setMarkdown(sel, value) {
+      document.querySelectorAll(sel).forEach((el) => {
+        el.innerHTML = parseMd(value);
+      });
     }
 
     function bookingHref() {
@@ -457,7 +467,7 @@
 
     function openDialog(title, body) {
       $("#faq-dialog-title").textContent = title;
-      $("#faq-dialog-body").textContent = body;
+      $("#faq-dialog-body").innerHTML = parseMd(body);
       if (typeof dialog.showModal === "function") dialog.showModal();
     }
 
@@ -465,14 +475,15 @@
       setText('[data-bind="siteName"]', DATA.siteName);
       setText('[data-bind="kicker"]', DATA.kicker);
       setText('[data-bind="heroTitle"]', DATA.heroTitle);
-      setText('[data-bind="oneLiner"]', DATA.oneLiner);
       setText('[data-bind="cta"]', DATA.cta);
-      setText('[data-bind="audience"]', DATA.audience);
       setText('[data-bind="kor"]', DATA.kor);
-      setText('[data-bind="planLead"]', DATA.planLead);
-      setText('[data-bind="disclaimer"]', DATA.disclaimer);
-      setText('[data-bind="privacy"]', DATA.privacy);
       setText('[data-bind="footer"]', DATA.footer);
+
+      setMarkdown('[data-bind="oneLiner"]', DATA.oneLiner);
+      setMarkdown('[data-bind="audience"]', DATA.audience);
+      setMarkdown('[data-bind="planLead"]', DATA.planLead);
+      setMarkdown('[data-bind="disclaimer"]', DATA.disclaimer);
+      setMarkdown('[data-bind="privacy"]', DATA.privacy);
 
       document.querySelectorAll(".js-booking").forEach((el) => {
         el.setAttribute("href", bookingHref());
@@ -493,14 +504,20 @@
       (DATA.services || []).forEach((item) => {
         const card = document.createElement("article");
         card.className = "card" + (item.featured ? " featured" : "");
+
         const h = document.createElement("h3");
         h.textContent = item.title;
+
         const price = document.createElement("p");
         price.className = "price";
         price.append(item.price + " ", Object.assign(document.createElement("span"), { textContent: item.unit }));
-        const text = document.createElement("p");
-        text.textContent = item.text;
+
+        const text = document.createElement("div");
+        text.className = "md-content";
+        text.innerHTML = parseMd(item.text);
+
         card.append(h, price, text);
+
         if (item.info != null && DATA.faq && DATA.faq[item.info]) {
           const info = document.createElement("button");
           info.type = "button";
@@ -518,10 +535,10 @@
       const extras = $("#extras-list");
       extras.replaceChildren();
       (DATA.extras || []).forEach((label) => {
-        const p = document.createElement("p");
-        p.className = "extra";
-        p.textContent = label;
-        extras.append(p);
+        const div = document.createElement("div");
+        div.className = "extra md-content";
+        div.innerHTML = parseMd(label);
+        extras.append(div);
       });
 
       const faqList = $("#faq-list");
