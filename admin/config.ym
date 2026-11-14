@@ -2,20 +2,28 @@ backend:
   name: github
   repo: BBsSolutions-Hosting-FreemiumApps/bbss-main
   branch: main
-  base_url: https://JOUW-WORKER-NAAM.workers.dev
+  base_url: https://sveltia-cms-auth.ecodorpgezocht.workers.dev
 
-media_folder: "images"
-public_folder: "images"
+media_folder: "assets/images"
+public_folder: "/bbss-main/assets/images"
 
 collections:
-  - name: "paginas"
-    label: "Landingspagina"
+  - name: "pages"
+    label: "Pagina's"
     files:
       - name: "home"
-        label: "Slim werken met AI"
-        file: "data/home.json"
+        label: "Startpagina (index.html)"
+        file: "index.html"
         fields:
-          - { label: "Hoofdtitel", name: "titel", widget: "string" }
-          - { label: "Subtitel", name: "subtitel", widget: "text" }
-          - { label: "Knoptekst", name: "knop_tekst", widget: "string" }
-          - { label: "Hero afbeelding", name: "afbeelding", widget: "image", required: false }
+          - { label: "Titel", name: "title", widget: "string" }
+          - { label: "Inhoud", name: "body", widget: "markdown" }
+
+  - name: "posts"
+    label: "Berichten / Nieuws"
+    folder: "_posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Titel", name: "title", widget: "string" }
+      - { label: "Publicatiedatum", name: "date", widget: "datetime" }
+      - { label: "Tekst", name: "body", widget: "markdown" }
